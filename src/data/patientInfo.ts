@@ -14,7 +14,6 @@ export const forms: { name: string; text: string; href: string }[] = [
 export const reviewSummaries: { who: string; date: string; stars: number; text: string }[] = [
   { who: 'Tania R.', date: '12/01/26', stars: 5, text: 'Calls her doctor the best cardiologist and says her heart health has improved.' },
   { who: 'Robert P.', date: '12/01/26', stars: 5, text: 'Praises Dr. Eslami as both an excellent cardiologist and a good person.' },
-  { who: 'Julie H.', date: '11/19/26', stars: 5, text: 'Found Dr. Ashtiani thorough and happy to answer every question, and was offered virtual visits after moving out of state.' },
   { who: 'Elham G.', date: '10/22/26', stars: 4, text: 'Praises Dr. Eslami and the staff, but had trouble getting a timely appointment after canceling.' },
   { who: 'Mercedes C.', date: '11/11/26', stars: 3, text: 'Says Dr. Ethan is a great doctor she would trust with her life.' },
 ];

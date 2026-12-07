@@ -4,7 +4,6 @@ const PX = 'https://images.pixieset.com/437111911/';
 const px = (hash: string) => `${PX}${hash}-xlarge.jpg`;
 
 export const headshots = {
-  ashtiani: px('d3cd3f8cdc53ff424bd097759bd65516'),
   grewal: px('c14df9977cdda50e2b4504c51e99c751'),
   eslamiFarsani: px('32e2a80ae69bac031cdfa54d9e391aea'),
   yalvac: px('da4dc3d4e4bf8f0941e8bbb7c41b7c7d'),
