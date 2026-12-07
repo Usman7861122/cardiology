@@ -439,7 +439,7 @@ export const procedureDefs: Def[] = [
         title: 'Answers for tired, painful legs.',
         text: ['Leg pain is easy to blame on age. But it can come from narrowed arteries, and that can be treated.', 'Our Superior Ave. team finds out which it is and explains your options in plain words.'],
         extra: { q: 'Do I need a procedure right away?', a: 'Not always. Many people start with walking programs, medicine and risk-factor care. A procedure is considered when blood flow is still too low.' },
-        alts: ['A doctor working on a patient’s foot during a catheter procedure', 'A doctor in blue gloves examining a patient’s leg', 'Placeholder photo for peripheral artery care'],
+        alts: ['A doctor working on a patient’s foot during a catheter procedure', 'A doctor in blue gloves examining a patient’s leg', 'Ultrasound probe being used to check blood flow in the leg'],
       },
     },
   },
@@ -451,7 +451,7 @@ export const procedureDefs: Def[] = [
     metaDesc: 'Board certified cardiologists treat varicose veins with radiofrequency ablation, MOCA and ultrasound-guided foam sclerotherapy. Santa Ana and Newport Beach offices.',
     eyebrow: 'Vein Care',
     lede: 'Venous ablation closes a faulty vein from the inside, so blood moves through healthier veins. It is a common way to treat varicose veins.',
-    alts: ['A doctor treating a patient’s leg veins', 'A doctor performing a vein treatment on a leg', 'A patient showing legs with varicose veins'],
+    alts: ['Technician performing a vascular ultrasound on a patient’s leg', 'Close-up of an ultrasound probe on a patient’s leg', 'Gloved hands examining a patient’s leg for varicose veins'],
     whatIs: {
       title: 'What is a venous ablation?',
       text: [
@@ -513,7 +513,7 @@ export const procedureDefs: Def[] = [
         title: 'Lighter legs, starting in Santa Ana.',
         text: ['Varicose veins can make legs heavy, sore and swollen. Our Santa Ana team starts with an ultrasound to see which veins are failing.', 'Then we explain which treatment fits you, and how you will feel afterwards.'],
         extra: { q: 'Can I have the vein ultrasound at the Santa Ana office?', a: 'Yes. Vascular ultrasound is done on site at our offices. It is painless and has no downtime.' },
-        alts: ['A doctor treating a patient’s leg veins', 'A doctor performing a vein treatment on a leg', 'A patient showing legs with varicose veins'],
+        alts: ['Technician performing a vascular ultrasound on a patient’s leg', 'Close-up of an ultrasound probe on a patient’s leg', 'Gloved hands examining a patient’s leg for varicose veins'],
       },
       'newport-von-karman': {
         meta: 'Venous ablation and varicose vein treatment at our Von Karman Ave. office in Newport Beach, CA 92660.',
@@ -521,7 +521,7 @@ export const procedureDefs: Def[] = [
         title: 'Treat the vein, not just the look.',
         text: ['Varicose veins are more than a look. They can signal a circulation problem called chronic venous insufficiency.', 'Our Von Karman team checks your blood flow first, then closes the faulty vein with the method that suits you.'],
         extra: { q: 'What is chronic venous insufficiency?', a: 'It means the valves in your leg veins do not work well, so blood pools in the legs. Varicose veins can be a sign of it, which is why we check blood flow with ultrasound.' },
-        alts: ['A doctor injecting a patient’s leg vein', 'A doctor in medical gloves giving a leg injection', 'A woman showing legs with varicose veins'],
+        alts: ['Doctor scanning a patient’s arm with an ultrasound probe', 'Middle-aged man having a vascular ultrasound exam', 'Technician treating a patient’s leg during a vein visit'],
       },
       'newport-superior': {
         meta: 'Venous ablation and varicose vein treatment at our Superior Ave. office in Newport Beach, CA 92663.',
@@ -529,7 +529,7 @@ export const procedureDefs: Def[] = [
         title: 'Choose the right vein treatment.',
         text: ['No single vein treatment fits everyone. Our Superior Ave. team offers radiofrequency ablation, MOCA and ultrasound-guided foam.', 'We look at your veins, your health and your goals, then recommend one.'],
         extra: { q: 'Will I need compression stockings?', a: 'Often yes, for about a week after treatment. Your cardiologist will tell you what to wear and for how long.' },
-        alts: ['A doctor performing a leg vein treatment', 'A doctor scanning a leg vein with ultrasound', 'A woman’s legs after a varicose vein treatment'],
+        alts: ['Ultrasound probe being used to check blood flow', 'Tablet showing vascular ultrasound images', 'Close-up of a magnifier over varicose veins on a leg'],
       },
     },
   },

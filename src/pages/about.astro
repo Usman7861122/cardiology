@@ -19,7 +19,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Abou
 ---
 <BaseLayout overlayHeader title={title} description={description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <PageHero eyebrow="About the practice" title="Heart care you can" accent="trust." city="Orange County" lede="Cardiology Specialists of Orange County provides effective, high quality heart and vascular care, with offices in Santa Ana and Newport Beach." image="/images/about/about.jpg" imageAlt="Placeholder photo: the Cardiology Specialists of Orange County team" crumbs={[{ label: 'Home', href: '/' }, { label: 'About Practice' }]} />
+  <PageHero eyebrow="About the practice" title="Heart care you can" accent="trust." city="Orange County" lede="Cardiology Specialists of Orange County provides effective, high quality heart and vascular care, with offices in Santa Ana and Newport Beach." image="/images/about/about.jpg" imageAlt="Cardiologist talking with a patient in the clinic" crumbs={[{ label: 'Home', href: '/' }, { label: 'About Practice' }]} />
 
   <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
     <Watermark class="-left-28 top-10 w-[460px] opacity-[0.06]" />
@@ -39,7 +39,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Abou
       </div>
       <div class="lg:col-span-6" data-reveal>
         <div class="zoom relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-wine-900/15">
-          <img src="/images/about/mission-photo.jpg" alt="Placeholder photo: patient and cardiologist talking" width="1600" height="1067" loading="lazy" class="h-full w-full object-cover" />
+          <img src="/images/about/mission-photo.jpg" alt="A doctor and a senior patient talking in the clinic" width="1600" height="1067" loading="lazy" class="h-full w-full object-cover" />
         </div>
       </div>
     </div>

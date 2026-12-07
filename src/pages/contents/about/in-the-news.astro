@@ -14,7 +14,7 @@ const ld = {
 ---
 <BaseLayout overlayHeader title={title} description={description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <PageHero eyebrow="In the news" title="Our physicians" accent="in the spotlight." city="Orange County" lede="Patient stories, research and media interviews that feature the doctors of Cardiology Specialists of Orange County." image="/images/about/news.jpg" imageAlt="Placeholder photo: news coverage of our physicians" crumbs={[{ label: 'Home', href: '/' }, { label: 'About Practice', href: '/about' }, { label: 'In The News' }]} />
+  <PageHero eyebrow="In the news" title="Our physicians" accent="in the spotlight." city="Orange County" lede="Patient stories, research and media interviews that feature the doctors of Cardiology Specialists of Orange County." image="/images/about/news.jpg" imageAlt="Doctor with a heart model and scan images writing notes" crumbs={[{ label: 'Home', href: '/' }, { label: 'About Practice', href: '/about' }, { label: 'In The News' }]} />
 
   <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
     <Watermark class="-right-28 top-10 w-[460px] opacity-[0.06]" />
@@ -30,7 +30,7 @@ const ld = {
           <li data-reveal style={`transition-delay:${i * 90}ms`}>
             <article class="lift group flex h-full flex-col overflow-hidden rounded-3xl border border-wine-900/15 bg-white/70 backdrop-blur-sm">
               <div class="relative aspect-[3/2] overflow-hidden bg-wine-900">
-                <img src={n.image} alt={`Placeholder photo: ${n.kind.toLowerCase()}`} width="1200" height="800" loading="lazy" class="h-full w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.05]" />
+                <img src={n.image} alt={`Photo for: ${n.title}`} width="1200" height="800" loading="lazy" class="h-full w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.05]" />
                 <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-crimson">{n.kind}</span>
               </div>
               <div class="flex flex-1 flex-col p-7">

@@ -14,7 +14,7 @@ const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
 ---
 <BaseLayout overlayHeader title={title} description={description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <PageHero eyebrow="Testimonials" title="What our patients" accent="say about us." city="Orange County" lede={`Rated ${site.rating.score} out of 5 from ${site.rating.count.toLocaleString()} patient reviews.`} image="/images/info/testimonials.jpg" imageAlt="Placeholder photo: smiling patient with her cardiologist" crumbs={[{ label: 'Home', href: '/' }, { label: 'Testimonials' }]} />
+  <PageHero eyebrow="Testimonials" title="What our patients" accent="say about us." city="Orange County" lede={`Rated ${site.rating.score} out of 5 from ${site.rating.count.toLocaleString()} patient reviews.`} image="/images/info/testimonials.jpg" imageAlt="Nurse listening to a smiling older woman’s heart at home" crumbs={[{ label: 'Home', href: '/' }, { label: 'Testimonials' }]} />
 
   <section class="bg-lux-wine grain relative overflow-hidden py-20 md:py-24">
     <div class="orb -right-32 top-0 h-[360px] w-[360px] bg-crimson/25"></div>

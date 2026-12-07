@@ -464,7 +464,7 @@ export const conditionDefs: Def[] = [
     metaDesc: 'Board certified cardiologists check varicose veins with ultrasound and treat them with compression, sclerotherapy, laser, radiofrequency or phlebectomy. Santa Ana and Newport Beach.',
     eyebrow: 'Heart Condition',
     lede: 'Varicose veins are usually harmless, but they can point to a circulation problem. We check, and treat when needed.',
-    alts: PH('a doctor examining a patient’s legs for varicose veins'),
+    alts: ['Technician treating a patient’s leg during a vein visit', 'Close-up of a magnifier over varicose veins on a leg', 'Woman with tired, painful spider veins on her leg'],
     whatIs: {
       title: 'What are varicose veins?',
       text: [
@@ -526,7 +526,7 @@ export const conditionDefs: Def[] = [
         title: 'Are your varicose veins just surface deep?',
         text: ['Varicose veins are often a look more than a danger. But sometimes they hint at a circulation problem below the skin.', 'Our Santa Ana team uses an ultrasound to see what is going on, then explains your choices.'],
         extra: { q: 'Is the ultrasound done in the Santa Ana office?', a: 'Yes. Vascular ultrasound is done on site. It is painless, takes under an hour and has no downtime.' },
-        alts: PH('a doctor examining a patient’s legs for varicose veins'),
+        alts: ['Technician treating a patient’s leg during a vein visit', 'Close-up of a magnifier over varicose veins on a leg', 'Woman with tired, painful spider veins on her leg'],
       },
       'newport-von-karman': {
         meta: 'Varicose vein evaluation at our Von Karman Ave. office in Newport Beach, CA 92660.',
@@ -534,7 +534,7 @@ export const conditionDefs: Def[] = [
         title: 'Relief for heavy, aching legs.',
         text: ['Heavy legs, swelling and night cramps can all come from weak vein valves. Our Von Karman team checks your veins with ultrasound.', 'Then we suggest the simplest treatment that works for you.'],
         extra: { q: 'Will compression stockings help?', a: 'They are often the first step, along with raising your feet and moving regularly. Your cardiologist will advise.' },
-        alts: PH('a woman with a doctor discussing leg vein care'),
+        alts: ['Gloved hands examining a patient’s leg for varicose veins', 'Gloved hands checking a knee for vein problems', 'Woman with tired, painful spider veins on her leg'],
       },
       'newport-superior': {
         meta: 'Varicose vein evaluation at our Superior Ave. office in Newport Beach, CA 92663.',
@@ -542,7 +542,7 @@ export const conditionDefs: Def[] = [
         title: 'Vein care, from simple steps to procedures.',
         text: ['Not every varicose vein needs a procedure. Our Superior Ave. team starts with simple steps and watches how you do.', 'If a vein needs treatment, we explain the options in plain words.'],
         extra: { q: 'What if I have a leg sore that will not heal?', a: 'A wound that does not heal can signal a circulation problem. Please book a visit soon so we can check.' },
-        alts: PH('a doctor reviewing a leg vein ultrasound'),
+        alts: ['Close-up of a magnifier over varicose veins on a leg', 'Technician treating a patient’s leg during a vein visit', 'Gloved hands examining a patient’s leg for varicose veins'],
       },
     },
   },
@@ -554,7 +554,7 @@ export const conditionDefs: Def[] = [
     metaDesc: 'Not every heart murmur is a problem. Our cardiologists find out which ones need care, with on-site testing in Santa Ana and Newport Beach.',
     eyebrow: 'Heart Condition',
     lede: 'A heart murmur is an extra sound in the heartbeat. Many are harmless, and some are not. We find out which one yours is.',
-    alts: PH('a cardiologist listening to a patient’s heart with a stethoscope'),
+    alts: ['Doctor listening to a patient’s heart with a stethoscope', 'Nurse listening to an older woman’s heart at home', 'Nurse checking a senior man’s heart on a sofa'],
     whatIs: {
       title: 'What is a heart murmur?',
       text: [
@@ -616,7 +616,7 @@ export const conditionDefs: Def[] = [
         title: 'A murmur, explained.',
         text: ['Hearing the word “murmur” can be worrying. In many people it is harmless. Our Santa Ana team uses an EKG and an ultrasound to find out.', 'You leave knowing what you have and what, if anything, to do.'],
         extra: { q: 'Can the heart ultrasound be done in Santa Ana?', a: 'Yes. Echocardiograms are done on site at our offices.' },
-        alts: PH('a cardiologist listening to a patient’s heart with a stethoscope'),
+        alts: ['Doctor listening to a patient’s heart with a stethoscope', 'Nurse listening to an older woman’s heart at home', 'Nurse checking a senior man’s heart on a sofa'],
       },
       'newport-von-karman': {
         meta: 'Heart murmur evaluation at our Von Karman Ave. office in Newport Beach, CA 92660.',
@@ -624,7 +624,7 @@ export const conditionDefs: Def[] = [
         title: 'Is your murmur innocent?',
         text: ['A murmur is a sound, not a diagnosis. Our Von Karman team looks at the valves and the heart to see what is behind it.', 'If it is innocent, we tell you so. If not, we explain the next step clearly.'],
         extra: { q: 'Do murmurs always cause symptoms?', a: 'No. Some abnormal murmurs cause no other symptoms, which is why a checkup is important.' },
-        alts: PH('a doctor checking a patient’s heart sounds'),
+        alts: ['Nurse listening to a senior patient’s chest with a stethoscope', 'Doctor in a white coat talking with a senior patient', 'Doctor talking with a senior patient about his heart'],
       },
       'newport-superior': {
         meta: 'Heart murmur evaluation at our Superior Ave. office in Newport Beach, CA 92663.',
@@ -632,7 +632,7 @@ export const conditionDefs: Def[] = [
         title: 'Listen closely, then look deeper.',
         text: ['We start by listening to your heart, then look at the valves with ultrasound.', 'If a valve needs treatment, our Superior Ave. team goes over medicine, repair and replacement in simple terms.'],
         extra: { q: 'What can cause a murmur?', a: 'Valve problems such as stenosis or a leaking valve, valve calcification, endocarditis, rheumatic fever, or a heart defect present from birth. Many murmurs have no problem behind them.' },
-        alts: PH('a patient having a heart checkup'),
+        alts: ['Doctor checking a young woman’s pulse during a visit', 'Cardiologist writing notes beside a blood pressure cuff', 'Cardiologist reviewing results with a male patient'],
       },
     },
   },

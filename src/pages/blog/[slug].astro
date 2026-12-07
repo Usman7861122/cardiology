@@ -16,7 +16,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline:
 ---
 <BaseLayout overlayHeader title={title} description={description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <PageHero eyebrow={`${p.tag} · ${p.date}`} title={p.title} accent="" city="Orange County" lede={p.excerpt} image="/images/info/blog.jpg" imageAlt={`Placeholder photo for: ${p.title}`} crumbs={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: p.tag }]} />
+  <PageHero eyebrow={`${p.tag} · ${p.date}`} title={p.title} accent="" city="Orange County" lede={p.excerpt} image="/images/info/blog.jpg" imageAlt={`Heart health article: ${p.title}`} crumbs={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: p.tag }]} />
 
   <article class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
     <div class="relative mx-auto grid max-w-[1480px] gap-14 px-5 md:px-10 lg:grid-cols-12">

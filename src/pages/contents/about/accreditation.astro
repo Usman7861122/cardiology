@@ -13,7 +13,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'MedicalWebPage', name: 
 ---
 <BaseLayout overlayHeader title={title} description={description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <PageHero eyebrow="Accreditation" title="A heart lab with" accent="national accreditation." city="Santa Ana" lede="Our Non-Invasive Laboratory in Santa Ana has earned several accreditations from respected medical institutions." image="/images/about/accreditation.jpg" imageAlt="Placeholder photo: non-invasive cardiology laboratory" crumbs={[{ label: 'Home', href: '/' }, { label: 'About Practice', href: '/about' }, { label: 'Accreditation' }]} phone={lab.phone} phoneHref={lab.phoneHref} />
+  <PageHero eyebrow="Accreditation" title="A heart lab with" accent="national accreditation." city="Santa Ana" lede="Our Non-Invasive Laboratory in Santa Ana has earned several accreditations from respected medical institutions." image="/images/about/accreditation.jpg" imageAlt="Coronary angiogram of the heart arteries" crumbs={[{ label: 'Home', href: '/' }, { label: 'About Practice', href: '/about' }, { label: 'Accreditation' }]} phone={lab.phone} phoneHref={lab.phoneHref} />
 
   <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
     <Watermark class="-right-28 top-10 w-[460px] opacity-[0.06]" />
@@ -34,7 +34,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'MedicalWebPage', name: 
       </div>
       <div class="lg:col-span-5" data-reveal>
         <div class="zoom relative mx-auto aspect-[3/4] max-w-[420px] overflow-hidden rounded-[2rem] border border-wine-900/15">
-          <img src="/images/about/certificate.jpg" alt="Placeholder photo: accreditation certificate" width="1200" height="1600" loading="lazy" class="h-full w-full object-cover" />
+          <img src="/images/about/certificate.jpg" alt="Gloved hands holding an anatomical heart model" width="1200" height="1600" loading="lazy" class="h-full w-full object-cover" />
         </div>
       </div>
     </div>
