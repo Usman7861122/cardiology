@@ -1,0 +1,13 @@
+---
+import LegalPage from '../components/sections/LegalPage.astro';
+import { locations, site } from '../data/site';
+const l = locations[0];
+const sections = [
+  { h: 'Our commitment', p: [`${site.fullName} wants everyone to be able to use this website, including people with disabilities. We work to make the site easy to read, navigate and use.`] },
+  { h: 'Standard we follow', p: ['We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1, Level AA. We review the site as we add or change content.'] },
+  { h: 'What we do', ul: ['Use clear headings, text and readable colors.', 'Provide text descriptions for meaningful images.', 'Make pages usable with a keyboard and screen readers.', 'Respect your device settings for reduced motion.', 'Make links and buttons easy to see and tap.'] },
+  { h: 'Known limits', p: ['Some older documents, such as PDF forms and linked news items, may not be fully accessible. If you cannot use one, contact us and we will give you the information another way.'] },
+  { h: 'Need help or want to report a problem?', p: [`Please tell us which page you were on and what went wrong. Call ${l.phone} or use our contact page. We will try to reply within a few business days and offer another way to get the information or service you need.`] },
+];
+---
+<LegalPage title="Accessibility" accent="Notice." metaTitle="Accessibility Notice | Cardiology Specialists of Orange County | Santa Ana & Newport Beach, CA" description="Our commitment to an accessible website for everyone, the standard we follow and how to contact us if you need help." eyebrow="Legal" lede="Our commitment to a website everyone can use." updated="December 4, 2026" sections={sections} />

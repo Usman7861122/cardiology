@@ -1,0 +1,64 @@
+---
+import LogoMark from './LogoMark.astro';
+import MobileMenu from '../react/MobileMenu.tsx';
+import AppointmentButton from './AppointmentButton.astro';
+import { menu, site } from '../../data/site';
+import type { MenuItem } from '../../data/site';
+const linkAttrs = (i: MenuItem) => (i.external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+interface Props { overlay?: boolean }
+const { overlay = false } = Astro.props;
+---
+<header id="site-header" data-overlay={overlay ? 'true' : 'false'} data-scrolled={overlay ? 'false' : 'true'} class="group fixed inset-x-0 top-0 z-50">
+  <!-- Light bar so the exact crimson logo stays sharp and readable. Blur lives on this layer so the mobile menu can stay position:fixed -->
+  <div class="pointer-events-none absolute inset-0 -z-10 border-b border-rose/30 bg-ivory/95 backdrop-blur-md transition-shadow duration-500 group-data-[scrolled=true]:shadow-[0_10px_40px_-18px_rgba(43,11,17,0.45)]"></div>
+  <div class="mx-auto flex h-[92px] max-w-[1480px] items-center justify-between gap-6 px-5 transition-[height] duration-500 md:px-10 group-data-[scrolled=true]:h-[80px]">
+    <a href="/" aria-label={`${site.fullName} home`} class="shrink-0">
+      <LogoMark class="h-[58px] transition-all duration-500 md:h-[66px] group-data-[scrolled=true]:h-[52px] md:group-data-[scrolled=true]:h-[58px]" />
+    </a>
+    <nav aria-label="Primary" class="hidden items-center gap-5 min-[1360px]:flex 2xl:gap-9 [&_.nav-link]:text-[0.72rem] [&_.nav-link]:tracking-[0.1em] 2xl:[&_.nav-link]:text-[0.8125rem] 2xl:[&_.nav-link]:tracking-[0.16em]">
+      {menu.map((item) => item.children ? (
+        <div class="group/nav relative">
+          <a href={item.href ?? item.children[0].href} class="nav-link inline-flex items-center gap-1.5" aria-haspopup="true">
+            {item.short ?? item.label}
+            <svg class="h-2.5 w-2.5 transition-transform duration-300 group-hover/nav:rotate-180 group-focus-within/nav:rotate-180" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4" /></svg>
+          </a>
+          <div class="invisible absolute left-1/2 top-full z-50 -translate-x-1/2 pt-4 opacity-0 transition duration-300 group-hover/nav:visible group-hover/nav:opacity-100 group-focus-within/nav:visible group-focus-within/nav:opacity-100">
+            {item.children[0].children ? (
+              <div class="grid w-[min(1040px,92vw)] grid-cols-4 gap-8 rounded-2xl border border-wine-900/10 bg-ivory p-8 shadow-[0_30px_70px_-30px_rgba(43,11,17,0.5)]">
+                {item.children.map((col) => (
+                  <div>
+                    <a href={col.href} class="block font-serif text-lg text-wine-900 transition hover:text-crimson">{col.label}</a>
+                    <span class="rule mt-3"></span>
+                    <ul class="mt-4 space-y-2.5">
+                      {col.children!.map((l) => <li><a href={l.href} class="text-sm text-muted transition hover:text-crimson">{l.label}</a></li>)}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <ul class="w-72 rounded-2xl border border-wine-900/10 bg-ivory p-3 shadow-[0_30px_70px_-30px_rgba(43,11,17,0.5)]">
+                {item.children.map((l) => (
+                  <li><a href={l.href} {...linkAttrs(l)} class="flex items-center justify-between rounded-xl px-4 py-3 text-sm text-wine-900 transition hover:bg-white hover:text-crimson">{l.label}{l.external && <span aria-hidden="true">↗</span>}</a></li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      ) : (
+        <a href={item.href} class="nav-link">{item.short ?? item.label}</a>
+      ))}
+    </nav>
+    <div class="flex items-center gap-3">
+      <AppointmentButton class="btn-sm btn-appt-light" label="Book Appointment" short="Book" />
+      <MobileMenu client:media="(max-width: 1359px)" items={menu} />
+    </div>
+  </div>
+</header>
+<script>
+  const h = document.getElementById('site-header');
+  if (h && h.dataset.overlay === 'true') {
+    const update = () => { h.dataset.scrolled = window.scrollY > 40 ? 'true' : 'false'; };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>

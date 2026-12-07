@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Watermark from '../components/sections/Watermark.astro';
+import { locations } from '../data/site';
+import { BILLING_PHONE } from '../data/patientInfo';
+
+const title = 'Contact Us | Cardiology Specialists of Orange County | Santa Ana & Newport Beach, CA';
+const description = 'Contact Cardiology Specialists of Orange County. Three offices in Santa Ana and Newport Beach, CA. Call or request an appointment online.';
+const maps = (l: (typeof locations)[number]) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.address1}, ${l.address2}`)}`;
+const ld = { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact', url: new URL('/contact', Astro.site).toString() };
+const field = 'mt-2 w-full rounded-2xl border border-wine-900/20 bg-white/80 px-5 py-3.5 text-wine-900 outline-none transition placeholder:text-muted/60 focus:border-crimson focus:bg-white focus:ring-2 focus:ring-crimson/20';
+---
+<BaseLayout overlayHeader title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHero eyebrow="Contact us" title="We are here" accent="to help." city="Orange County" lede="Call any of our three offices, or send us a message and we will get back to you." image="/images/info/contact.jpg" imageAlt="Placeholder photo: friendly front desk team" crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+
+  <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
+    <Watermark class="-right-28 top-10 w-[460px] opacity-[0.06]" />
+    <div class="relative mx-auto grid max-w-[1480px] gap-14 px-5 md:px-10 lg:grid-cols-12">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="eyebrow">Request an appointment</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Send us a message.</h2>
+        <span class="rule mt-7"></span>
+        <form id="contact-form" class="mt-9 grid gap-6 sm:grid-cols-2" novalidate>
+          <label class="block text-sm font-bold text-wine-900">Full name<input required name="name" autocomplete="name" class={field} /></label>
+          <label class="block text-sm font-bold text-wine-900">Phone<input required type="tel" name="phone" autocomplete="tel" class={field} /></label>
+          <label class="block text-sm font-bold text-wine-900">Email<input type="email" name="email" autocomplete="email" class={field} /></label>
+          <label class="block text-sm font-bold text-wine-900">Preferred office
+            <select name="office" class={field}>
+              <option value="">No preference</option>
+              {locations.map((l) => <option value={l.id}>{l.label}{l.short !== l.label ? ` · ${l.short}` : ''}</option>)}
+            </select>
+          </label>
+          <label class="block text-sm font-bold text-wine-900 sm:col-span-2">How can we help?<textarea name="message" rows="5" class={field}></textarea></label>
+          <p class="text-sm text-muted sm:col-span-2">Please do not send private medical details here. If this is an emergency, call 911.</p>
+          <div class="sm:col-span-2"><button type="submit" class="btn btn-dark">Send message <span class="arrow" aria-hidden="true">→</span></button></div>
+        </form>
+        <p id="contact-thanks" class="mt-9 hidden rounded-3xl border border-crimson/30 bg-white/70 p-7 font-serif text-2xl text-wine-900" role="status">Thank you. We will call you soon.</p>
+      </div>
+      <aside class="lg:col-span-5" data-reveal>
+        <div class="lift rounded-3xl border border-wine-900/15 bg-white/70 p-8 backdrop-blur-sm">
+          <p class="eyebrow">Billing department</p>
+          <p class="mt-3 text-muted">Questions about a statement or your coverage?</p>
+          <a href={`tel:${BILLING_PHONE.href}`} class="mt-2 inline-block font-serif text-3xl text-wine-900 transition hover:text-crimson">{BILLING_PHONE.label}</a>
+        </div>
+        <div class="lift mt-6 rounded-3xl border border-wine-900/15 bg-white/70 p-8 backdrop-blur-sm">
+          <p class="eyebrow">Office hours</p>
+          <p class="mt-3 text-muted">{locations[0].hours}</p>
+          <p class="mt-2 text-sm text-muted">Please confirm hours with your office.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="bg-lux-cream grain relative overflow-hidden py-24 md:py-28">
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="mx-auto max-w-3xl text-center" data-reveal>
+        <p class="eyebrow">Our offices</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Three convenient locations.</h2>
+        <span class="rule mx-auto mt-7"></span>
+      </div>
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        {locations.map((l, i) => (
+          <li data-reveal style={`transition-delay:${i * 90}ms`} class="lift flex flex-col rounded-3xl border border-wine-900/15 bg-white/70 p-8 backdrop-blur-sm">
+            <span class="text-xs font-bold tracking-[0.3em] text-crimson">0{i + 1}</span>
+            <h3 class="mt-3 font-serif text-2xl text-wine-900">{l.label}</h3>
+            {l.short !== l.label && <p class="text-sm font-bold uppercase tracking-[0.16em] text-muted">{l.short}</p>}
+            <address class="mt-5 not-italic leading-relaxed text-wine-900">{l.address1}<br />{l.address2}</address>
+            <a href={`tel:${l.phoneHref}`} class="mt-3 w-fit font-bold text-wine-900 transition hover:text-crimson">{l.phone}</a>
+            <div class="mt-auto flex flex-wrap gap-3 pt-7">
+              <a href={maps(l)} target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Directions <span class="arrow" aria-hidden="true">→</span></a>
+              <a href={`tel:${l.phoneHref}`} class="btn btn-dark btn-sm">Call</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const f = document.getElementById('contact-form') as HTMLFormElement | null;
+  f?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    // TODO: connect to the practice's form handler or email service before launch.
+    f.hidden = true;
+    document.getElementById('contact-thanks')?.classList.remove('hidden');
+  });
+</script>

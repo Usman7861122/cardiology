@@ -1,0 +1,18 @@
+---
+import Watermark from './Watermark.astro';
+---
+<!-- Fixed-window parallax: the clean photo stays still while the page scrolls over it. -->
+<section class="parallax relative isolate flex min-h-[100svh] items-center justify-center overflow-hidden px-5 py-24 text-center" style="background-image:url(/images/mission-building.jpg);background-position:center 35%" aria-labelledby="mission-title">
+  <!-- frosted glass: blends with the photo, no dark overlay -->
+  <div class="relative mx-auto max-w-3xl overflow-hidden rounded-3xl border border-white/60 bg-white/45 px-8 py-12 shadow-[0_30px_80px_-40px_rgba(43,11,17,0.45)] backdrop-blur-2xl md:px-14 md:py-16" data-reveal>
+    <Watermark float={false} class="left-1/2 top-1/2 w-[380px] -translate-x-1/2 -translate-y-1/2 animate-beat opacity-[0.06]" />
+    <div class="relative">
+      <p class="eyebrow">Our Mission</p>
+      <h2 id="mission-title" class="mt-7 text-2xl leading-snug text-wine-900 md:text-4xl md:leading-[1.25]">
+        To care for every heart in our community with advanced expertise, honest guidance and genuine compassion.
+      </h2>
+      <span class="rule mx-auto mt-9"></span>
+      <div class="mt-9"><a href="/about" class="btn btn-dark">About the Practice <span class="arrow" aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</section>

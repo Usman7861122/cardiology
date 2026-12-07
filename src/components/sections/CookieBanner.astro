@@ -1,0 +1,120 @@
+---
+// Customizable cookie consent. Choices are saved in localStorage and a first-party cookie.
+// Other scripts can read window.cookieConsent.get() and listen for the "cookie-consent" event.
+// Anything that sets analytics or marketing cookies must wait for consent (see data-consent below).
+const cats = [
+  { id: 'preferences', title: 'Preferences', text: 'Remember choices such as your selected office or form details to make the site easier to use.' },
+  { id: 'analytics', title: 'Analytics', text: 'Help us understand how visitors use the site, so we can improve it. Data is combined and not used to identify you.' },
+  { id: 'marketing', title: 'Marketing', text: 'Allow us and partners to measure and show relevant ads and messages about our services.' },
+];
+---
+<div id="cc-banner" class="cc-banner" role="region" aria-label="Cookie consent" hidden>
+  <p class="cc-title">We value your privacy</p>
+  <p class="cc-text">We use cookies to keep the site working and, with your permission, to improve it. You can accept all, reject non-essential cookies, or choose your own settings. Read our <a href="/privacy-policy">Privacy Policy</a>.</p>
+  <div class="cc-actions">
+    <button type="button" class="btn btn-dark btn-sm" data-cc="accept">Accept all</button>
+    <button type="button" class="btn btn-dark btn-sm" data-cc="reject">Reject non-essential</button>
+    <button type="button" class="cc-link" data-cc="customize">Customize</button>
+  </div>
+</div>
+
+<dialog id="cc-dialog" class="cc-dialog" aria-labelledby="cc-dialog-title">
+  <form method="dialog" class="cc-form" id="cc-form">
+    <div class="cc-head">
+      <h2 id="cc-dialog-title">Cookie settings</h2>
+      <button type="button" class="cc-close" data-cc="close" aria-label="Close cookie settings">×</button>
+    </div>
+    <p class="cc-text">Choose which cookies you allow. Necessary cookies are always on because the site needs them to work. You can change your choices at any time from the footer.</p>
+    <ul class="cc-list">
+      <li class="cc-row">
+        <div><p class="cc-row-title">Necessary</p><p class="cc-row-text">Keep the site secure and working, and remember your cookie choice.</p></div>
+        <span class="cc-always">Always on</span>
+      </li>
+      {cats.map((c) => (
+        <li class="cc-row">
+          <div><p class="cc-row-title" id={`cc-l-${c.id}`}>{c.title}</p><p class="cc-row-text">{c.text}</p></div>
+          <button type="button" role="switch" aria-checked="false" aria-labelledby={`cc-l-${c.id}`} data-switch={c.id} class="cc-switch"><span></span></button>
+        </li>
+      ))}
+    </ul>
+    <div class="cc-actions cc-foot">
+      <button type="button" class="btn btn-dark btn-sm" data-cc="save">Save my choices</button>
+      <button type="button" class="btn btn-dark btn-sm" data-cc="accept">Accept all</button>
+      <button type="button" class="cc-link" data-cc="reject">Reject non-essential</button>
+    </div>
+  </form>
+</dialog>
+
+<style is:global>
+  .cc-banner { position: fixed; left: 1rem; bottom: 1rem; z-index: 90; max-width: 26rem; padding: 1.5rem; border-radius: 1.5rem; border: 1px solid rgba(43,11,17,.18); background: rgba(250,247,243,.97); box-shadow: 0 30px 70px -30px rgba(43,11,17,.55); backdrop-filter: blur(14px); animation: cc-in .6s cubic-bezier(.2,.7,.2,1) both; }
+  .cc-banner[hidden] { display: none; }
+  .cc-title { font-family: 'Lora Variable', serif; font-size: 1.35rem; color: #2b0b11; }
+  .cc-text { margin-top: .6rem; font-size: .92rem; line-height: 1.55; color: #5b4a4d; }
+  .cc-text a { color: #981820; text-decoration: underline; text-underline-offset: 3px; }
+  .cc-actions { margin-top: 1.1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+  .cc-link { font-size: .85rem; font-weight: 700; color: #2b0b11; text-decoration: underline; text-underline-offset: 4px; padding: .6rem .4rem; transition: color .3s; }
+  .cc-link:hover { color: #981820; }
+  .cc-dialog { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 0; border: 1px solid rgba(43,11,17,.18); border-radius: 1.75rem; background: #faf7f3; color: #2b0b11; box-shadow: 0 40px 90px -30px rgba(0,0,0,.6); }
+  .cc-dialog::backdrop { background: rgba(23,5,9,.6); backdrop-filter: blur(4px); }
+  .cc-form { padding: 1.75rem; }
+  .cc-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+  .cc-head h2 { font-family: 'Lora Variable', serif; font-size: 1.7rem; }
+  .cc-close { width: 2.5rem; height: 2.5rem; border-radius: 9999px; border: 1px solid rgba(43,11,17,.25); font-size: 1.4rem; line-height: 1; transition: background-color .3s, color .3s; }
+  .cc-close:hover { background: #981820; color: #fff; }
+  .cc-list { margin-top: 1.25rem; display: grid; gap: .75rem; }
+  .cc-row { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 1.1rem 1.25rem; border: 1px solid rgba(43,11,17,.15); border-radius: 1.25rem; background: rgba(255,255,255,.7); transition: border-color .3s, transform .4s cubic-bezier(.2,.7,.2,1), background-color .3s; }
+  .cc-row:hover { border-color: #981820; background: #fff; transform: translateY(-2px); }
+  .cc-row-title { font-family: 'Lora Variable', serif; font-size: 1.1rem; }
+  .cc-row-text { margin-top: .25rem; font-size: .88rem; line-height: 1.5; color: #5b4a4d; }
+  .cc-always { flex-shrink: 0; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #981820; }
+  .cc-switch { position: relative; flex-shrink: 0; width: 3.1rem; height: 1.8rem; border-radius: 9999px; background: #cdbfc1; transition: background-color .3s; }
+  .cc-switch span { position: absolute; left: .2rem; top: .2rem; width: 1.4rem; height: 1.4rem; border-radius: 9999px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.3); transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+  .cc-switch[aria-checked='true'] { background: #981820; }
+  .cc-switch[aria-checked='true'] span { transform: translateX(1.3rem); }
+  .cc-switch:focus-visible, .cc-link:focus-visible, .cc-close:focus-visible { outline: 2px solid #981820; outline-offset: 3px; }
+  .cc-foot { margin-top: 1.4rem; }
+  @keyframes cc-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 640px) { .cc-banner { left: .75rem; right: .75rem; bottom: .75rem; max-width: none; } }
+  @media (prefers-reduced-motion: reduce) { .cc-banner { animation: none; } .cc-row:hover { transform: none; } }
+</style>
+
+<script>
+  const KEY = 'csoc-cookie-consent';
+  type Consent = { v: 1; ts: number; necessary: true; preferences: boolean; analytics: boolean; marketing: boolean };
+  const cats = ['preferences', 'analytics', 'marketing'] as const;
+  const banner = document.getElementById('cc-banner') as HTMLElement;
+  const dialog = document.getElementById('cc-dialog') as HTMLDialogElement;
+  const switches = [...document.querySelectorAll<HTMLButtonElement>('[data-switch]')];
+
+  const read = (): Consent | null => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
+  const save = (c: Omit<Consent, 'v' | 'ts' | 'necessary'>) => {
+    const full: Consent = { v: 1, ts: Date.now(), necessary: true, ...c };
+    try { localStorage.setItem(KEY, JSON.stringify(full)); } catch {}
+    document.cookie = `csoc_consent=${encodeURIComponent(JSON.stringify(c))}; max-age=${60 * 60 * 24 * 180}; path=/; SameSite=Lax`;
+    banner.hidden = true;
+    if (dialog.open) dialog.close();
+    window.dispatchEvent(new CustomEvent('cookie-consent', { detail: full }));
+  };
+  (window as any).cookieConsent = { get: read, open: () => openDialog() };
+
+  const setSwitches = (c: Partial<Consent> | null) => switches.forEach((s) => s.setAttribute('aria-checked', String(!!(c && (c as any)[s.dataset.switch!]))));
+  const openDialog = () => { setSwitches(read()); if (!dialog.open) dialog.showModal(); };
+  const all = (v: boolean) => ({ preferences: v, analytics: v, marketing: v });
+
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const a = t.closest<HTMLElement>('[data-cc]')?.dataset.cc;
+    if (t.closest('[data-cookie-settings]')) { e.preventDefault(); openDialog(); return; }
+    if (!a) return;
+    if (a === 'accept') save(all(true));
+    else if (a === 'reject') save(all(false));
+    else if (a === 'customize') openDialog();
+    else if (a === 'close') dialog.close();
+    else if (a === 'save') save(Object.fromEntries(cats.map((c) => [c, switches.find((s) => s.dataset.switch === c)?.getAttribute('aria-checked') === 'true'])) as any);
+  });
+  switches.forEach((s) => s.addEventListener('click', () => s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true'))));
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  if (!read()) banner.hidden = false;
+  else window.dispatchEvent(new CustomEvent('cookie-consent', { detail: read() }));
+</script>

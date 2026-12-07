@@ -1,0 +1,20 @@
+---
+import LegalPage from '../components/sections/LegalPage.astro';
+import { locations, site } from '../data/site';
+const l = locations[0];
+const sections = [
+  { h: 'Acceptance of these terms', p: [`By using this website you agree to these terms. If you do not agree, please do not use the site. The site is operated by ${site.fullName}.`] },
+  { h: 'Information only, not medical advice', p: ['Everything on this website is for general information. It is not medical advice and does not replace a visit with your doctor. Do not delay or skip care because of something you read here.'] },
+  { h: 'In an emergency', p: ['If you think you are having a medical emergency, such as chest pain, trouble breathing or fainting, call 911 right away. Do not use this website or our contact form for emergencies.'] },
+  { h: 'No doctor-patient relationship', p: ['Using this website, sending us a message, or reading our content does not create a doctor-patient relationship. That begins only when we agree to provide care and you are seen by one of our physicians.'] },
+  { h: 'Appointment and contact requests', p: ['Submitting a form is a request only. It is not a confirmed appointment. Please do not include private medical details in messages sent through the site.'] },
+  { h: 'Accuracy of information', p: ['We work to keep the site accurate, but we do not promise that it is complete or current. Services, providers, insurance plans and hours can change. Please call to confirm.'] },
+  { h: 'Intellectual property', p: ['The text, images, logo and design on this site belong to the practice or its licensors. You may view and print pages for personal use. You may not copy, reuse or sell them without written permission.'] },
+  { h: 'Links to other websites', p: ['We may link to other sites for your convenience. We do not control them and are not responsible for their content or practices.'] },
+  { h: 'Disclaimer and limits of liability', p: ['The site is provided “as is”. To the fullest extent the law allows, we are not liable for damages arising from your use of the site or reliance on its content.'] },
+  { h: 'Changes to the site and terms', p: ['We may change the site or these terms at any time. Continued use after a change means you accept the updated terms.'] },
+  { h: 'Governing law', p: ['These terms are governed by the laws of the State of California, without regard to its conflict of law rules.'] },
+  { h: 'Contact us', p: [`${site.fullName}, ${l.address1}, ${l.address2}. Phone: ${l.phone}.`] },
+];
+---
+<LegalPage title="Terms &" accent="Conditions." metaTitle="Terms & Conditions | Cardiology Specialists of Orange County | Santa Ana & Newport Beach, CA" description="The terms for using the Cardiology Specialists of Orange County website, including medical information, emergencies and appointment requests." eyebrow="Legal" lede="The terms that apply when you use our website." updated="December 4, 2026" sections={sections} />

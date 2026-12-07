@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/sections/PageHero.astro';
+import Watermark from '../../../components/sections/Watermark.astro';
+import AboutMore from '../../../components/sections/AboutMore.astro';
+import { values } from '../../../data/about';
+
+const title = 'Our Values | Cardiology Specialists of Orange County | Santa Ana & Newport Beach, CA';
+const description = 'The values behind our heart care: excellent service, honesty, high quality medical care, ongoing education, teamwork and patient education in Santa Ana and Newport Beach.';
+const ld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Our Values', description, url: new URL(Astro.url.pathname, Astro.site).toString() };
+---
+<BaseLayout overlayHeader title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHero eyebrow="Our values" title="The principles behind" accent="every visit." city="Orange County" lede="Seven commitments guide how we treat our patients, our referring physicians and each other." image="/images/about/values.jpg" imageAlt="Placeholder photo: our care team working together" crumbs={[{ label: 'Home', href: '/' }, { label: 'About Practice', href: '/about' }, { label: 'Our Values' }]} />
+
+  <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
+    <Watermark class="-left-28 bottom-0 w-[460px] opacity-[0.06]" />
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="max-w-3xl" data-reveal>
+        <p class="eyebrow">What we stand for</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Our organizational principles.</h2>
+        <span class="rule mt-7"></span>
+        <p class="mt-7 text-lg text-muted">These are the promises we make to every patient who walks through our doors.</p>
+      </div>
+      <ol class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {values.map((v, i) => (
+          <li data-reveal style={`transition-delay:${(i % 3) * 80}ms`} class="lift group rounded-3xl border border-wine-900/15 bg-white/70 p-8 backdrop-blur-sm">
+            <span class="font-serif text-4xl text-crimson/70 transition-colors duration-500 group-hover:text-crimson">0{i + 1}</span>
+            <h3 class="mt-4 font-serif text-2xl text-wine-900">{v.title}</h3>
+            <span aria-hidden="true" class="mt-4 block h-px w-10 bg-crimson transition-all duration-500 group-hover:w-20"></span>
+            <p class="mt-4 text-muted">{v.text}</p>
+          </li>
+        ))}
+        <li data-reveal class="lift-dark flex flex-col justify-between rounded-3xl border border-wine-900 bg-wine-900 p-8 text-white">
+          <p class="font-serif text-2xl leading-snug">Questions about how we care for patients?</p>
+          <a href="/contact" class="btn btn-light mt-8 w-fit">Contact us <span class="arrow" aria-hidden="true">→</span></a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-lux-cream grain relative overflow-hidden py-24 md:py-28">
+    <div class="relative mx-auto grid max-w-[1480px] items-center gap-14 px-5 md:px-10 lg:grid-cols-12">
+      <div class="lg:col-span-6" data-reveal>
+        <div class="zoom relative aspect-[3/2] overflow-hidden rounded-[2rem] border border-wine-900/15">
+          <img src="/images/about/values-photo.jpg" alt="Placeholder photo: staff and patient in the waiting room" width="1600" height="1067" loading="lazy" class="h-full w-full object-cover" />
+        </div>
+      </div>
+      <div class="lg:col-span-6" data-reveal>
+        <p class="eyebrow">In practice</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Values you can feel at every office.</h2>
+        <span class="rule mt-7"></span>
+        <p class="mt-7 text-lg text-muted">From a warm welcome at the front desk to a clear explanation from your doctor, these values show up in small moments. They are why patients rate us {`4.88`} out of 5.</p>
+        <div class="mt-9"><a href="/providers" class="btn btn-dark">Meet our providers <span class="arrow" aria-hidden="true">→</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <AboutMore exclude="our-values" />
+</BaseLayout>

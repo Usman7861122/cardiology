@@ -1,0 +1,55 @@
+---
+import LogoMark from './LogoMark.astro';
+import Watermark from './Watermark.astro';
+import AppointmentButton from './AppointmentButton.astro';
+import { locations, navLinks, site } from '../../data/site';
+---
+<footer class="relative overflow-hidden bg-lux-wine grain text-white">
+  <div class="orb -left-40 top-10 h-[420px] w-[420px] bg-crimson/40"></div>
+  <Watermark tone="light" class="-right-24 top-4 w-[460px] opacity-[0.06]" />
+
+  <!-- Closing call to action -->
+  <div class="relative mx-auto max-w-[1480px] border-b border-white/15 px-5 py-20 text-center md:px-10 md:py-28">
+    <p class="eyebrow eyebrow-light" data-reveal>Your heart deserves specialists</p>
+    <h2 class="mx-auto mt-6 max-w-3xl text-4xl md:text-6xl" data-reveal style="--d:120">Ready to take the next step?</h2>
+    <div class="mt-10" data-reveal style="--d:240"><AppointmentButton /></div>
+  </div>
+
+  <div class="relative mx-auto grid max-w-[1480px] gap-12 px-5 py-16 md:grid-cols-12 md:px-10">
+    <div class="md:col-span-4">
+      <div class="inline-block rounded-lg bg-ivory px-6 py-4"><LogoMark class="h-14" loading="lazy" /></div>
+      <p class="mt-6 max-w-xs text-white/75">{site.tagline}</p>
+    </div>
+    <nav aria-label="Footer" class="md:col-span-2">
+      <h3 class="eyebrow eyebrow-light">Explore</h3>
+      <ul class="mt-5 space-y-3">
+        {navLinks.map((l) => <li><a href={l.href} class="text-white/85 transition hover:text-rose-soft">{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="md:col-span-6">
+      <h3 class="eyebrow eyebrow-light">Our offices</h3>
+      <ul class="mt-5 grid gap-8 sm:grid-cols-3">
+        {locations.map((l) => (
+          <li class="text-sm leading-relaxed text-white/85">
+            <p class="font-serif text-lg text-white">{l.label}{l.short !== l.label && ` · ${l.short}`}</p>
+            <p class="mt-2">{l.address1}<br />{l.address2}</p>
+            <a href={`tel:${l.phoneHref}`} class="mt-2 inline-block min-h-[44px] pt-2 font-semibold hover:text-rose-soft">{l.phone}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+
+  <div class="relative border-t border-white/10 px-5 py-6 text-xs tracking-wide text-white/60 md:px-10">
+    <div class="mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-x-8 gap-y-3">
+      <p>© {new Date().getFullYear()} {site.fullName}. All rights reserved.</p>
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-1" aria-label="Legal">
+        <li><a href="/privacy-policy" class="inline-block py-2 transition hover:text-rose-soft">Privacy Policy</a></li>
+        <li><a href="/terms-and-conditions" class="inline-block py-2 transition hover:text-rose-soft">Terms &amp; Conditions</a></li>
+        <li><a href="/accessibility" class="inline-block py-2 transition hover:text-rose-soft">Accessibility Notice</a></li>
+        <li><a href="/contact" class="inline-block py-2 transition hover:text-rose-soft">Contact Us</a></li>
+        <li><button type="button" data-cookie-settings class="inline-block py-2 transition hover:text-rose-soft">Cookie settings</button></li>
+      </ul>
+    </div>
+  </div>
+</footer>

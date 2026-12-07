@@ -1,0 +1,8 @@
+---
+// Floating heart mark from the logo. Use it to give a section life.
+interface Props { class?: string; tone?: 'light' | 'dark'; float?: boolean }
+const { class: cls = '', tone = 'dark', float = true } = Astro.props;
+const src = tone === 'light' ? '/images/heart-white.png' : '/images/heart-crimson.png';
+---
+<img src={src} alt="" aria-hidden="true" width="436" height="480" loading="lazy" decoding="async"
+  class:list={['pointer-events-none absolute h-auto select-none', float && 'animate-float', cls]} />

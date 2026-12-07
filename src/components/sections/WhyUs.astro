@@ -1,0 +1,15 @@
+---
+import Watermark from './Watermark.astro';
+import SectionHead from './SectionHead.astro';
+import WhyUsLine from '../react/WhyUsLine.tsx';
+---
+<section id="why-us" class="relative overflow-hidden bg-lux-wine grain py-28 text-white md:py-36">
+  <div class="orb -right-32 top-20 h-[460px] w-[460px] bg-crimson/45"></div>
+  <div class="orb -left-40 bottom-0 h-[380px] w-[380px] bg-crimson/35" style="animation-delay:-8s"></div>
+  <Watermark tone="light" class="-left-20 top-1/3 w-[540px] opacity-[0.06]" />
+
+  <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+    <SectionHead light eyebrow="Why Cardiology Specialists" title="A practice built around your heartbeat." intro="Board certified in cardiovascular diseases and interventional cardiology, with the people, places and technology to care for you from first visit to long-term health." />
+    <div class="mt-16 md:mt-20"><WhyUsLine client:visible /></div>
+  </div>
+</section>

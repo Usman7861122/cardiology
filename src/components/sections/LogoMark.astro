@@ -1,0 +1,11 @@
+---
+// The exact logo, split into the heart icon and the lettering so the heart can beat.
+// Both files are crops of public/images/Logo.png, so they join into the original image.
+import { site } from '../../data/site';
+interface Props { class?: string; loading?: 'eager' | 'lazy' }
+const { class: cls = '', loading = 'eager' } = Astro.props;
+---
+<span role="img" aria-label={site.fullName} class:list={['inline-flex items-center', cls]}>
+  <img src="/images/logo-icon.png" alt="" aria-hidden="true" width="128" height="150" loading={loading} class="logo-icon h-full w-auto" />
+  <img src="/images/logo-text.png" alt="" aria-hidden="true" width="372" height="150" loading={loading} class="h-full w-auto" />
+</span>

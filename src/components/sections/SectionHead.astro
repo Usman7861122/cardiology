@@ -1,0 +1,10 @@
+---
+interface Props { eyebrow: string; title: string; intro?: string; light?: boolean; center?: boolean }
+const { eyebrow, title, intro, light = false, center = false } = Astro.props;
+---
+<div class:list={['max-w-3xl', center && 'mx-auto text-center']} data-reveal>
+  <p class:list={['eyebrow', light && 'eyebrow-light']}>{eyebrow}</p>
+  <h2 class:list={['mt-5 text-4xl md:text-5xl lg:text-[3.4rem]', light ? 'text-white' : 'text-wine-900']}>{title}</h2>
+  <span class:list={['rule mt-7', center && 'mx-auto', light && 'bg-white/60']}></span>
+  {intro && <p class:list={['mt-7 text-lg', light ? 'text-white/80' : 'text-muted']}>{intro}</p>}
+</div>

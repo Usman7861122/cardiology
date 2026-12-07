@@ -1,0 +1,14 @@
+---
+import Watermark from './Watermark.astro';
+import SectionHead from './SectionHead.astro';
+import Locations from '../react/Locations.tsx';
+import { locations } from '../../data/site';
+---
+<section id="locations" class="bg-lux-cream grain relative overflow-hidden py-24 md:py-32">
+  <Watermark class="-right-28 -top-8 w-[500px] opacity-[0.07]" />
+  <div class="orb -left-32 bottom-0 h-[380px] w-[380px] bg-wine-900/10"></div>
+  <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+    <SectionHead eyebrow="Our Locations" title="Three offices, one standard of care." intro="Choose an office to see its address, phone number and map." />
+    <div class="mt-14" data-reveal><Locations client:visible locations={locations} /></div>
+  </div>
+</section>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import AppointmentButton from '../../components/sections/AppointmentButton.astro';
+import Watermark from '../../components/sections/Watermark.astro';
+import { services } from '../../data/services';
+import { locations } from '../../data/site';
+
+// Index of the Symptoms pages. Cards come from the service data, so a new symptom page shows up here by itself.
+const symptoms = services.filter((s) => s.category === 'Symptoms');
+const phone = locations[0];
+const title = 'Heart Symptoms Our Cardiologists Treat | Cardiology Specialists of Orange County';
+const description = 'Chest pain, shortness of breath, high blood pressure, heart palpitations, leg pain and fainting: learn what causes them and how our Santa Ana and Newport Beach cardiologists help.';
+---
+<BaseLayout overlayHeader title={title} description={description}>
+  <PageHero
+    eyebrow="Symptoms" title="Heart symptoms" accent="we can help with" city="Orange County"
+    lede="Not sure what your symptoms mean? Pick the one that sounds like yours to learn about the causes, the tests and the care."
+    image={symptoms[0].photos.hero.src} imageAlt={symptoms[0].photos.hero.alt} imagePosition={symptoms[0].photos.hero.position}
+    areas={['Santa Ana', 'Newport Beach', 'Irvine', 'Costa Mesa', 'Tustin', 'Orange']}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services', href: '/services' }, { label: 'Symptoms' }]}
+  />
+
+  <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-32">
+    <Watermark class="-left-28 top-10 w-[440px] opacity-[0.06]" />
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="max-w-3xl" data-reveal>
+        <p class="eyebrow">What are you feeling?</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Start with your symptom.</h2>
+        <span class="rule mt-7"></span>
+        <p class="mt-7 text-lg text-muted">Many symptoms have simple causes, and some do not. Each page explains the common causes, how we test for them, and when to get help right away.</p>
+      </div>
+
+      <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {symptoms.map((s, i) => (
+          <li data-reveal style={`transition-delay:${(i % 3) * 90}ms`}>
+            <a href={`/services/${s.slug}`} class="lift group flex h-full flex-col overflow-hidden rounded-3xl border border-wine-900/15 bg-white/70 backdrop-blur-sm">
+              <div class="zoom relative aspect-[4/3] overflow-hidden">
+                <img src={s.photos.hero.src} alt={s.photos.hero.alt} width="800" height="600" loading="lazy" class="h-full w-full object-cover" style={`object-position:${s.photos.hero.position ?? '50% 40%'}`} />
+              </div>
+              <div class="flex flex-1 flex-col p-7">
+                <span class="text-xs font-bold tracking-[0.3em] text-crimson">0{i + 1}</span>
+                <h3 class="mt-3 font-serif text-2xl text-wine-900 transition-colors duration-300 group-hover:text-crimson">{s.title}</h3>
+                <p class="mt-3 text-muted">{s.lede}</p>
+                <span class="mt-auto inline-flex items-center gap-2 pt-6 font-bold text-crimson">Learn more <span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-2">→</span></span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-lux-cream grain relative overflow-hidden py-20 md:py-24">
+    <div class="relative mx-auto grid max-w-[1480px] items-center gap-10 px-5 md:px-10 lg:grid-cols-12">
+      <div class="lg:col-span-7" data-reveal>
+        <div class="lift rounded-3xl border border-crimson/40 bg-white/80 p-8 backdrop-blur-sm">
+          <div class="flex items-center gap-3 text-crimson">
+            <svg class="h-7 w-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z" stroke-linejoin="round" /><path d="M12 10v4.5M12 17.4v.1" stroke-linecap="round" /></svg>
+            <p class="eyebrow">Safety</p>
+          </div>
+          <h2 class="mt-4 font-serif text-3xl text-wine-900">When to call 911</h2>
+          <p class="mt-4 text-muted">Do not wait for an appointment if you have sudden, severe or crushing chest pain, severe trouble breathing, fainting with chest pain, or signs of a stroke. Do not drive yourself. Call 911.</p>
+        </div>
+      </div>
+      <div class="lg:col-span-5" data-reveal>
+        <h2 class="text-3xl text-wine-900 md:text-4xl">Ready to talk to a cardiologist?</h2>
+        <div class="mt-7 flex flex-wrap gap-4">
+          <AppointmentButton class="btn-appt-light" label="Book Appointment" />
+          <a href={`tel:${phone.phoneHref}`} class="btn btn-dark">Call {phone.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

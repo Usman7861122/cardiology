@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/sections/PageHero.astro';
+import Watermark from '../../../components/sections/Watermark.astro';
+import AppointmentButton from '../../../components/sections/AppointmentButton.astro';
+import { forms } from '../../../data/patientInfo';
+import { locations } from '../../../data/site';
+
+const title = 'New Patient Forms | Cardiology Specialists of Orange County | Santa Ana & Newport Beach, CA';
+const description = 'Download and print your new patient forms before your cardiology visit in Santa Ana or Newport Beach, CA, and save time at check-in.';
+const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Patient Forms', description, url: new URL(Astro.url.pathname, Astro.site).toString() };
+const phone = locations[0];
+---
+<BaseLayout overlayHeader title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHero eyebrow="Patient information" title="Patient forms," accent="ready before you arrive." city="Orange County" lede="Download, print and fill out your new patient forms at home. It saves time at your visit." image="/images/info/forms.jpg" imageAlt="Placeholder photo: patient filling out a form" crumbs={[{ label: 'Home', href: '/' }, { label: 'Patient Information' }, { label: 'Patient Forms' }]} />
+
+  <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
+    <Watermark class="-right-28 top-10 w-[460px] opacity-[0.06]" />
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="max-w-3xl" data-reveal>
+        <p class="eyebrow">Download your forms</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Six forms for new patients.</h2>
+        <span class="rule mt-7"></span>
+        <p class="mt-7 text-lg text-muted">New patients are asked to complete these forms. Print them, fill them in, and bring them to your first visit. All forms are PDF files.</p>
+      </div>
+      <ol class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {forms.map((f, i) => (
+          <li data-reveal style={`transition-delay:${(i % 3) * 80}ms`}>
+            <a href={f.href} target="_blank" rel="noopener noreferrer" class="lift group flex h-full flex-col rounded-3xl border border-wine-900/15 bg-white/70 p-8 backdrop-blur-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-serif text-4xl text-crimson/70 transition-colors duration-500 group-hover:text-crimson">0{i + 1}</span>
+                <span class="rounded-full border border-wine-900/20 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-wine-900">PDF</span>
+              </div>
+              <h3 class="mt-4 font-serif text-2xl text-wine-900 transition-colors group-hover:text-crimson">{f.name}</h3>
+              <p class="mt-3 text-muted">{f.text}</p>
+              <span class="mt-auto pt-6 text-sm font-bold uppercase tracking-[0.16em] text-wine-900">Download <span aria-hidden="true" class="inline-block text-crimson transition-transform duration-300 group-hover:translate-y-1">↓</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-lux-cream grain relative overflow-hidden py-24 md:py-28">
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="mx-auto max-w-3xl text-center" data-reveal>
+        <p class="eyebrow">Bring them to</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Choose your preferred office.</h2>
+        <span class="rule mx-auto mt-7"></span>
+      </div>
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        {locations.map((l, i) => (
+          <li data-reveal style={`transition-delay:${i * 90}ms`} class="lift rounded-3xl border border-wine-900/15 bg-white/70 p-7 backdrop-blur-sm">
+            <span class="text-xs font-bold tracking-[0.3em] text-crimson">0{i + 1}</span>
+            <h3 class="mt-3 font-serif text-2xl text-wine-900">{l.label}</h3>
+            {l.short !== l.label && <p class="text-sm font-bold uppercase tracking-[0.16em] text-muted">{l.short}</p>}
+            <address class="mt-4 not-italic text-wine-900">{l.address1}<br />{l.address2}</address>
+            <a href={`tel:${l.phoneHref}`} class="mt-3 inline-block font-bold text-wine-900 transition hover:text-crimson">{l.phone}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-lux-wine grain relative overflow-hidden py-20 md:py-24">
+    <div class="relative mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-8 px-5 md:px-10" data-reveal>
+      <h2 class="max-w-xl text-3xl text-white md:text-4xl">Questions about your forms? Call us.</h2>
+      <div class="flex flex-wrap gap-4"><AppointmentButton /><a href={`tel:${phone.phoneHref}`} class="btn btn-light">Call {phone.phone}</a></div>
+    </div>
+  </section>
+</BaseLayout>

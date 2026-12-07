@@ -1,0 +1,21 @@
+import { headshots } from './images';
+
+export interface Provider {
+  slug: string;
+  first: string;
+  last: string;
+  credentials: string;
+  title: string;
+  photo: string | null; // null = photo still needed
+}
+
+// Same order as the live website. Every provider has equal size and weight.
+export const providers: Provider[] = [
+  { slug: 'bahram-eslami', first: 'Bahram', last: 'Eslami', credentials: 'MD, FACP, FACC', title: 'Cardiologist & Internal Medicine Physician', photo: '/images/bahram-eslami.jpg' }, // TODO: only 200 px wide, swap in a larger photo
+  { slug: 'mahmoud-eslami-farsani', first: 'Mahmoud', last: 'Eslami-Farsani', credentials: 'MD, FACC, FSCAI', title: 'Cardiologist & Interventional Cardiologist', photo: headshots.eslamiFarsani },
+  { slug: 'ethan-yalvac', first: 'Ethan', last: 'Yalvac', credentials: 'MD, FACC, FSCAI, RPVI, CBNC', title: 'Cardiologist & Interventional Cardiologist', photo: headshots.yalvac },
+  { slug: 'ali-ashtiani', first: 'Ali', last: 'Ashtiani', credentials: 'MD', title: 'Cardiologist & Interventional Cardiologist', photo: headshots.ashtiani },
+  { slug: 'avinash-sharma', first: 'Avinash', last: 'Sharma', credentials: 'MD, MPH', title: 'Cardiologist & Interventional Cardiologist', photo: headshots.sharma },
+  { slug: 'ryan-burris', first: 'Ryan', last: 'Burris', credentials: 'MD', title: 'Cardiac Electrophysiologist & Cardiologist', photo: headshots.burris },
+  { slug: 'dennis-grewal', first: 'Dennis', last: 'Grewal', credentials: 'DO', title: 'Cardiology & Internal Medicine', photo: headshots.grewal },
+];

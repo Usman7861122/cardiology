@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Watermark from '../../components/sections/Watermark.astro';
+import AppointmentButton from '../../components/sections/AppointmentButton.astro';
+import { providers } from '../../data/providers';
+import { profiles } from '../../data/providerProfiles';
+import { locations } from '../../data/site';
+
+const phone = locations[0];
+const filters = ['All', 'Interventional', 'Electrophysiology', 'Structural heart', 'Internal medicine'];
+const title = 'Our Cardiologists in Santa Ana & Newport Beach, CA | Cardiology Specialists of Orange County';
+const description = `Meet the ${providers.length} board certified cardiologists of Cardiology Specialists of Orange County. Offices in Santa Ana and Newport Beach. Book online or call ${phone.phone}.`;
+const ld = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Our Providers',
+  mainEntity: { '@type': 'ItemList', itemListElement: providers.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/providers/${p.slug}`, Astro.site).toString(), name: `Dr. ${p.first} ${p.last}, ${p.credentials}` })) },
+};
+---
+<BaseLayout overlayHeader title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+
+  <section class="bg-lux-wine grain relative isolate overflow-hidden pb-20 pt-[calc(92px+4rem)] md:pb-28">
+    <Watermark class="-right-24 top-10 w-[560px] opacity-[0.07]" />
+    <div class="orb -left-32 top-1/3 h-[380px] w-[380px] bg-crimson/30"></div>
+    <div class="orb -right-24 bottom-0 h-[320px] w-[320px] bg-crimson-bright/15"></div>
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <nav aria-label="Breadcrumb" class="text-xs font-bold uppercase tracking-[0.18em] text-white/75">
+        <ol class="flex items-center gap-2">
+          <li><a href="/" class="transition hover:text-white">Home</a></li><li aria-hidden="true">/</li>
+          <li class="text-white" aria-current="page">Providers</li>
+        </ol>
+      </nav>
+      <p class="eyebrow eyebrow-light mt-8">Our Providers</p>
+      <h1 class="mt-5 max-w-4xl text-5xl text-white md:text-6xl lg:text-7xl">Meet our <em class="font-medium italic text-crimson-bright">heart care team.</em></h1>
+      <p class="mt-7 max-w-2xl text-lg text-white/85">Seven physicians, one standard of care. Every doctor on our team sees patients at our Santa Ana and Newport Beach offices.</p>
+      <div class="mt-9 flex flex-wrap items-center gap-5">
+        <AppointmentButton />
+        <a href={`tel:${phone.phoneHref}`} class="btn btn-light">Call {phone.phone}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-lux-ivory grain relative overflow-hidden py-20 md:py-28">
+    <Watermark class="-left-28 bottom-0 w-[460px] opacity-[0.06]" />
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="flex flex-wrap items-end justify-between gap-8" data-reveal>
+        <div class="max-w-2xl">
+          <p class="eyebrow">Find your doctor</p>
+          <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Experts in every area of heart care.</h2>
+          <span class="rule mt-7"></span>
+        </div>
+        <div class="flex flex-wrap gap-3" role="group" aria-label="Filter providers by specialty" id="filters">
+          {filters.map((f, i) => (
+            <button type="button" data-filter={f} aria-pressed={i === 0 ? 'true' : 'false'} class="rounded-full border border-wine-900/25 px-5 py-2.5 text-sm font-bold text-wine-900 transition hover:border-crimson hover:text-crimson aria-pressed:border-crimson aria-pressed:bg-crimson aria-pressed:text-white">{f}</button>
+          ))}
+        </div>
+      </div>
+
+      <ul class="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="grid">
+        {providers.map((p, i) => {
+          const pr = profiles[p.slug];
+          const name = `Dr. ${p.first} ${p.last}`;
+          return (
+            <li data-reveal style={`transition-delay:${(i % 4) * 70}ms`} data-tags={pr.tags.join('|')} class="provider-card">
+              <a href={`/providers/${p.slug}`} class="lift group flex h-full flex-col overflow-hidden rounded-3xl border border-wine-900/15 bg-white/70 backdrop-blur-sm" aria-label={`View profile of ${name}`}>
+                <div class="relative aspect-[4/5] overflow-hidden bg-wine-900">
+                  {p.photo
+                    ? <img src={p.photo} alt={`${name}, ${p.title}`} width="640" height="800" loading="lazy" class="h-full w-full object-cover object-top transition duration-[1200ms] ease-out group-hover:scale-[1.05]" />
+                    : <div class="flex h-full w-full items-center justify-center bg-lux-wine font-serif text-7xl text-rose-soft">{p.first[0]}{p.last[0]}</div>}
+                  <span aria-hidden="true" class="absolute inset-3 rounded-2xl border border-white/0 transition-colors duration-700 group-hover:border-white/80"></span>
+                  {pr.accepting && <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-crimson">New patients</span>}
+                </div>
+                <div class="flex flex-1 flex-col p-6">
+                  <h3 class="font-serif text-2xl text-wine-900 transition-colors group-hover:text-crimson">{name}</h3>
+                  <p class="mt-1 text-sm font-bold text-crimson">{p.credentials}</p>
+                  <p class="mt-3 text-muted">{p.title}</p>
+                  <ul class="mt-4 flex flex-wrap gap-2">
+                    {pr.focus.slice(0, 2).map((f) => <li class="rounded-full border border-wine-900/15 px-3 py-1 text-xs text-wine-900">{f.split(',')[0]}</li>)}
+                  </ul>
+                  <span class="mt-auto pt-6 text-sm font-bold uppercase tracking-[0.16em] text-wine-900">View profile <span aria-hidden="true" class="inline-block text-crimson transition-transform duration-300 group-hover:translate-x-1.5">→</span></span>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <p id="empty" class="mt-10 hidden text-center text-lg text-muted">No providers in this group. Choose “All” to see everyone.</p>
+    </div>
+  </section>
+
+  <section class="bg-lux-cream grain relative overflow-hidden py-20 md:py-24">
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="mx-auto max-w-3xl text-center" data-reveal>
+        <p class="eyebrow">Our offices</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Where our doctors see patients.</h2>
+        <span class="rule mx-auto mt-7"></span>
+      </div>
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        {locations.map((l, i) => (
+          <li data-reveal style={`transition-delay:${i * 90}ms`} class="lift rounded-3xl border border-wine-900/15 bg-white/70 p-7 backdrop-blur-sm">
+            <span class="text-xs font-bold tracking-[0.3em] text-crimson">0{i + 1}</span>
+            <h3 class="mt-3 font-serif text-2xl text-wine-900">{l.label}</h3>
+            {l.short !== l.label && <p class="text-sm font-bold uppercase tracking-[0.16em] text-muted">{l.short}</p>}
+            <address class="mt-4 not-italic text-wine-900">{l.address1}<br />{l.address2}</address>
+            <a href={`tel:${l.phoneHref}`} class="mt-3 inline-block font-bold text-wine-900 transition hover:text-crimson">{l.phone}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-lux-wine grain relative overflow-hidden py-20 md:py-24">
+    <div class="relative mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-8 px-5 md:px-10" data-reveal>
+      <h2 class="max-w-xl text-3xl text-white md:text-4xl">Not sure which doctor to see? Call us and we will help.</h2>
+      <div class="flex flex-wrap gap-4">
+        <AppointmentButton />
+        <a href={`tel:${phone.phoneHref}`} class="btn btn-light">Call {phone.phone}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('#filters [data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('.provider-card');
+  const empty = document.getElementById('empty');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    const f = b.dataset.filter!;
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    let n = 0;
+    cards.forEach((c) => {
+      const show = f === 'All' || (c.dataset.tags ?? '').split('|').includes(f);
+      c.hidden = !show;
+      if (show) n++;
+    });
+    empty?.classList.toggle('hidden', n > 0);
+  }));
+</script>

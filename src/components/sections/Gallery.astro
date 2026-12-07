@@ -1,0 +1,14 @@
+---
+import Watermark from './Watermark.astro';
+import SectionHead from './SectionHead.astro';
+import GalleryGrid from '../react/GalleryGrid.tsx';
+import { galleryItems } from '../../data/content';
+---
+<section id="gallery" class="bg-lux-wine grain relative overflow-hidden py-24 text-white md:py-32">
+  <div class="orb -right-40 top-0 h-[460px] w-[460px] bg-crimson/40"></div>
+  <Watermark tone="light" class="-left-24 bottom-20 w-[520px] opacity-[0.05]" />
+  <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+    <SectionHead light eyebrow="Gallery" title="A calm, modern place for heart care." intro="Step inside our offices and meet the spaces designed around your comfort." />
+    <div class="mt-14"><GalleryGrid client:visible items={galleryItems} /></div>
+  </div>
+</section>

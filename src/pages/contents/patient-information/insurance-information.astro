@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/sections/PageHero.astro';
+import Watermark from '../../../components/sections/Watermark.astro';
+import AppointmentButton from '../../../components/sections/AppointmentButton.astro';
+import { BILLING_PHONE } from '../../../data/patientInfo';
+import { insurance, locations } from '../../../data/site';
+
+const title = 'Insurance Information | Medicare & PPO Plans Accepted | Cardiology Specialists of Orange County';
+const description = 'We accept Medicare and most major PPO plans at our Santa Ana and Newport Beach cardiology offices. Call billing at (714) 647-2575 to check your plan.';
+const faqs = [
+  { q: 'Do you accept Medicare?', a: 'Yes. We accept Medicare and most major PPO carriers. We are also a provider for several managed care medical groups.' },
+  { q: 'I have an HMO plan. Can I still see you?', a: 'It depends on whether we are contracted with your carrier. Please call our billing department to confirm before your visit.' },
+  { q: 'Who can I ask about a statement or a charge?', a: `Our billing department can help with coverage, statements and which insurers we accept. Call ${BILLING_PHONE.label}.` },
+];
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Insurance Information', description, url: new URL(Astro.url.pathname, Astro.site).toString() },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const phone = locations[0];
+---
+<BaseLayout overlayHeader title={title} description={description}>
+  {ld.map((o) => <script slot="head" type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  <PageHero eyebrow="Patient information" title="Insurance we" accent="work with." city="Orange County" lede="We accept Medicare and most major PPO plans. Not sure about yours? Our billing team will check for you." image="/images/info/insurance.jpg" imageAlt="Placeholder photo: patient with an insurance card at the front desk" crumbs={[{ label: 'Home', href: '/' }, { label: 'Patient Information' }, { label: 'Insurance Information' }]} />
+
+  <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
+    <Watermark class="-left-28 top-10 w-[460px] opacity-[0.06]" />
+    <div class="relative mx-auto grid max-w-[1480px] gap-14 px-5 md:px-10 lg:grid-cols-12">
+      <div class="lg:col-span-5" data-reveal>
+        <p class="eyebrow">Coverage</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Medicare and most major PPO carriers.</h2>
+        <span class="rule mt-7"></span>
+        <div class="mt-7 space-y-5 text-lg text-muted">
+          <p>We accept Medicare and most major PPO carriers, and we are a provider for several managed care medical groups.</p>
+          <p>If you have an HMO plan, please call our billing department first to confirm that we are contracted with your carrier.</p>
+        </div>
+        <div class="lift mt-9 rounded-3xl border border-wine-900/15 bg-white/70 p-7 backdrop-blur-sm">
+          <p class="eyebrow">Billing department</p>
+          <p class="mt-3 text-muted">Questions about coverage, a statement, or which insurers we accept?</p>
+          <a href={`tel:${BILLING_PHONE.href}`} class="mt-3 inline-block font-serif text-3xl text-wine-900 transition hover:text-crimson">{BILLING_PHONE.label}</a>
+        </div>
+      </div>
+      <div class="lg:col-span-7" data-reveal>
+        <p class="eyebrow">Our plans</p>
+        <h3 class="mt-5 font-serif text-3xl text-wine-900">Examples of plans we work with.</h3>
+        <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+          {insurance.map((p) => (
+            <li class="lift flex items-center gap-4 rounded-2xl border border-wine-900/15 bg-white/70 px-6 py-5 backdrop-blur-sm">
+              <svg class="h-6 w-6 shrink-0 text-crimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21" /></svg>
+              <span class="font-serif text-xl text-wine-900">{p.name}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 text-sm text-muted">This list is not complete and plans change. Please call to confirm your plan before your visit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-lux-cream grain relative overflow-hidden py-24 md:py-28">
+    <div class="relative mx-auto max-w-3xl px-5 md:px-10">
+      <div data-reveal>
+        <p class="eyebrow">Questions</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Insurance FAQ.</h2>
+        <span class="rule mt-7"></span>
+      </div>
+      <div class="mt-10 space-y-4">
+        {faqs.map((f) => (
+          <details data-reveal class="lift group rounded-3xl border border-wine-900/15 bg-white/70 p-6 backdrop-blur-sm">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-xl text-wine-900">{f.q}<span aria-hidden="true" class="text-crimson transition-transform duration-300 group-open:rotate-45">+</span></summary>
+            <p class="mt-4 text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-lux-wine grain relative overflow-hidden py-20 md:py-24">
+    <div class="relative mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-8 px-5 md:px-10" data-reveal>
+      <h2 class="max-w-xl text-3xl text-white md:text-4xl">Ready to book your visit?</h2>
+      <div class="flex flex-wrap gap-4"><AppointmentButton /><a href={`tel:${phone.phoneHref}`} class="btn btn-light">Call {phone.phone}</a></div>
+    </div>
+  </section>
+</BaseLayout>

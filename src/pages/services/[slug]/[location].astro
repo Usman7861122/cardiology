@@ -1,0 +1,15 @@
+---
+import ServicePage from '../../../components/sections/ServicePage.astro';
+import { services, getService } from '../../../data/services';
+import { getVariants } from '../../../data/serviceVariants';
+
+// /services/<service>/<office>: one page per office, written for that office.
+export function getStaticPaths() {
+  return services.flatMap((s) =>
+    getVariants(s.slug).map((v) => ({ params: { slug: s.slug, location: v.slug }, props: { slug: s.slug, locationId: v.locationId } })),
+  );
+}
+const { slug, locationId } = Astro.props;
+const service = getService(slug)!;
+---
+<ServicePage service={service} locationId={locationId} />

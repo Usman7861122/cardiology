@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/sections/PageHero.astro';
+import Watermark from '../../../components/sections/Watermark.astro';
+import AboutMore from '../../../components/sections/AboutMore.astro';
+
+const title = 'Our Mission | Heart Care in Santa Ana & Newport Beach, CA | Cardiology Specialists of Orange County';
+const description = 'Our mission is effective, high quality heart and vascular care built on prevention, modern technology and skilled physicians, delivered with compassion in Santa Ana and Newport Beach.';
+const pillars = [
+  { t: 'Disease prevention', x: 'The best heart care starts before a problem becomes serious. We look for risk early and help you act on it.' },
+  { t: 'Modern technology', x: 'We use up-to-date testing and treatment tools, so your diagnosis is clear and your care is safe and effective.' },
+  { t: 'Skilled physicians and staff', x: 'Our board certified doctors and caring team bring training, experience and attention to every visit.' },
+];
+const ld = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'Our Mission', description, url: new URL(Astro.url.pathname, Astro.site).toString() };
+---
+<BaseLayout overlayHeader title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHero eyebrow="Our mission" title="Care for every heart," accent="with compassion." city="Orange County" lede="Effective, high quality heart and vascular care for patients across Santa Ana, Newport Beach and Orange County." image="/images/about/mission.jpg" imageAlt="Placeholder photo: cardiologist talking with a patient" crumbs={[{ label: 'Home', href: '/' }, { label: 'About Practice', href: '/about' }, { label: 'Our Mission' }]} />
+
+  <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
+    <Watermark class="-right-28 top-10 w-[460px] opacity-[0.06]" />
+    <div class="relative mx-auto grid max-w-[1480px] items-center gap-14 px-5 md:px-10 lg:grid-cols-12">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="eyebrow">Our mission</p>
+        <h2 class="mt-5 text-4xl leading-tight text-wine-900 md:text-5xl">To provide effective, high quality heart and vascular care.</h2>
+        <span class="rule mt-7"></span>
+        <div class="mt-7 space-y-5 text-lg text-muted">
+          <p>We focus on disease prevention, modern technology, and the skill of our physicians and staff. Together, these help us find problems early and treat them well.</p>
+          <p>We deliver this care with compassion, and we work to keep our service excellent for our patients and for the physicians who refer them to us.</p>
+        </div>
+      </div>
+      <div class="lg:col-span-5" data-reveal>
+        <div class="zoom relative aspect-[4/3] overflow-hidden rounded-[2rem] border border-wine-900/15">
+          <img src="/images/about/mission-photo.jpg" alt="Placeholder photo: our team caring for a patient" width="1600" height="1067" loading="lazy" class="h-full w-full object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-lux-cream grain relative overflow-hidden py-24 md:py-28">
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="max-w-3xl" data-reveal>
+        <p class="eyebrow">How we do it</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Three things we focus on.</h2>
+        <span class="rule mt-7"></span>
+      </div>
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        {pillars.map((p, i) => (
+          <li data-reveal style={`transition-delay:${i * 90}ms`} class="lift rounded-3xl border border-wine-900/15 bg-white/70 p-8 backdrop-blur-sm">
+            <svg class="h-8 w-8 text-crimson" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12 2.5-6H21" /></svg>
+            <h3 class="mt-5 font-serif text-2xl text-wine-900">{p.t}</h3>
+            <p class="mt-3 text-muted">{p.x}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <AboutMore exclude="our-mission" />
+</BaseLayout>

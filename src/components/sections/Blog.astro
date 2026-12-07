@@ -1,0 +1,33 @@
+---
+import Watermark from './Watermark.astro';
+import SectionHead from './SectionHead.astro';
+import { blogPosts } from '../../data/content';
+---
+<section id="blog" class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-32">
+  <Watermark class="-left-28 bottom-10 w-[500px] opacity-[0.06]" />
+  <div class="orb -right-32 top-10 h-[380px] w-[380px] bg-wine-900/10"></div>
+
+  <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+    <div class="flex flex-wrap items-end justify-between gap-8">
+      <SectionHead eyebrow="From Our Blog" title="Heart health, explained simply." />
+      <a href="/blog" class="btn btn-dark" data-reveal>All Articles <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="mt-16 grid gap-10 md:grid-cols-3">
+      {blogPosts.map((post, i) => (
+        <article class="group" data-reveal style={`--d:${i * 140}`}>
+          <a href={`/blog#${post.slug}`} class="block">
+            <div class="relative aspect-square overflow-hidden rounded-xl bg-wine-900">
+              <img src={post.image} alt="" width="800" height="800" loading="lazy" class="h-full w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.07]" />
+              <span class="absolute left-0 top-0 rounded-br-lg bg-ivory px-4 py-2 text-[0.68rem] font-bold uppercase tracking-[0.22em] text-crimson">{post.tag}</span>
+              <span aria-hidden="true" class="absolute inset-3 rounded-lg border border-white/0 transition-colors duration-700 group-hover:border-white/70"></span>
+            </div>
+            <h3 class="mt-6 text-2xl leading-snug text-wine-900 transition-colors group-hover:text-crimson">{post.title}</h3>
+          </a>
+          <p class="mt-3 text-muted">{post.excerpt}</p>
+          <a href={`/blog#${post.slug}`} class="mt-4 inline-flex min-h-[44px] items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-crimson">Read article <span class="transition-transform group-hover:translate-x-1.5" aria-hidden="true">→</span></a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

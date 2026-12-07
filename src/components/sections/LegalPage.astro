@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import Watermark from './Watermark.astro';
+interface Section { h: string; p?: string[]; ul?: string[] }
+interface Props { title: string; metaTitle: string; description: string; eyebrow: string; accent: string; lede: string; updated: string; sections: Section[] }
+const { title, metaTitle, description, eyebrow, accent, lede, updated, sections } = Astro.props;
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+---
+<BaseLayout overlayHeader title={metaTitle} description={description}>
+  <PageHero eyebrow={eyebrow} title={title} accent={accent} city="Orange County" lede={lede} image="/images/info/legal.jpg" imageAlt="Placeholder photo: practice front desk" crumbs={[{ label: 'Home', href: '/' }, { label: (title + ' ' + accent).replace(/\.$/, '') }]} />
+  <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
+    <Watermark class="-right-28 top-10 w-[460px] opacity-[0.06]" />
+    <div class="relative mx-auto grid max-w-[1480px] gap-14 px-5 md:px-10 lg:grid-cols-12">
+      <nav aria-label="On this page" class="lg:col-span-3">
+        <div class="lg:sticky lg:top-32">
+          <p class="eyebrow">On this page</p>
+          <ol class="mt-5 space-y-1">
+            {sections.map((s, i) => <li><a href={`#${slug(s.h)}`} class="group flex items-start gap-3 rounded-xl px-3 py-2 text-sm text-muted transition hover:bg-white/70 hover:text-crimson"><span class="font-bold text-crimson/70">{String(i + 1).padStart(2, '0')}</span>{s.h}</a></li>)}
+          </ol>
+        </div>
+      </nav>
+      <div class="lg:col-span-9">
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-muted">Last updated: {updated}</p>
+        <div class="mt-8 space-y-6">
+          {sections.map((s, i) => (
+            <section id={slug(s.h)} data-reveal class="lift scroll-mt-32 rounded-3xl border border-wine-900/15 bg-white/70 p-8 backdrop-blur-sm md:p-10">
+              <h2 class="font-serif text-2xl text-wine-900 md:text-3xl"><span class="mr-3 text-crimson/70">{String(i + 1).padStart(2, '0')}</span>{s.h}</h2>
+              <div class="mt-5 space-y-4 text-muted">
+                {s.p?.map((t) => <p>{t}</p>)}
+                {s.ul && <ul class="dash-list space-y-2">{s.ul.map((t) => <li class="flex items-start gap-3"><span class="mt-3 h-px w-3 shrink-0 bg-crimson transition-all duration-300"></span>{t}</li>)}</ul>}
+              </div>
+            </section>
+          ))}
+        </div>
+        <p class="mt-8 text-sm text-muted">This page is a draft for the practice to review with its legal adviser before launch.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

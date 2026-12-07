@@ -1,0 +1,43 @@
+---
+import AppointmentButton from './AppointmentButton.astro';
+import { locations } from '../../data/site';
+interface Crumb { label: string; href?: string }
+interface Props { areas?: string[]; eyebrow: string; title: string; city: string; lede: string; image: string; imageAlt: string; imagePosition?: string; crumbs: Crumb[]; phone?: string; phoneHref?: string; accent?: string }
+const { areas = [], eyebrow, title, city, lede, image, imageAlt, imagePosition = '50% 50%', crumbs, phone = locations[0].phone, phoneHref = locations[0].phoneHref, accent } = Astro.props;
+---
+<!-- Title band: photo behind, a veil on the left keeps the title readable. -->
+<section class="relative isolate flex min-h-[560px] items-end overflow-hidden bg-wine-950 pb-14 pt-[calc(92px+4rem)] md:min-h-[640px] md:pb-20">
+  <img src={image} alt={imageAlt} width="2000" height="1334" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full -scale-x-100 object-cover" style={`object-position:${imagePosition}`} />
+  <div aria-hidden="true" class="absolute inset-0 -z-10" style="background: linear-gradient(90deg, rgba(23,5,9,.92) 0%, rgba(23,5,9,.78) 42%, rgba(23,5,9,.25) 100%), linear-gradient(0deg, rgba(23,5,9,.55), transparent 45%)"></div>
+
+  <div class="mx-auto w-full max-w-[1480px] px-5 md:px-10">
+    <nav aria-label="Breadcrumb" class="text-xs font-bold uppercase tracking-[0.18em] text-white/75">
+      <ol class="flex flex-wrap items-center gap-2">
+        {crumbs.map((c, i) => (
+          <li class="flex items-center gap-2">
+            {c.href ? <a href={c.href} class="transition hover:text-white">{c.label}</a> : <span class="text-white" aria-current="page">{c.label}</span>}
+            {i < crumbs.length - 1 && <span aria-hidden="true">/</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <p class="eyebrow eyebrow-light mt-8">{eyebrow}</p>
+    <h1 class="mt-5 max-w-3xl text-4xl text-white md:text-5xl lg:text-[3.8rem]">{title} <span class="italic text-crimson-bright">{accent ?? `in ${city}`}</span></h1>
+    <p class="mt-6 max-w-xl text-lg text-white/90">{lede}</p>
+
+    <!-- Local line: city + buttons -->
+    <div class="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
+      <AppointmentButton />
+      <a href={`tel:${phoneHref}`} class="btn btn-light">Call {phone}</a>
+    </div>
+
+    {areas.length > 0 && (
+      <div class="mt-10 max-w-4xl border-t border-white/20 pt-6">
+        <p class="flex items-start gap-4 font-light leading-relaxed text-white/80 md:text-lg">
+          <svg class="mt-1 h-6 w-6 shrink-0 text-crimson-bright" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
+          <span>Patients are welcome from across {areas.slice(0, -1).join(', ')} and {areas[areas.length - 1]}, and the greater Orange County area.</span>
+        </p>
+      </div>
+    )}
+  </div>
+</section>

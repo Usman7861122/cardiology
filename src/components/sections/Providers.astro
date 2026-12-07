@@ -1,0 +1,38 @@
+---
+import Watermark from './Watermark.astro';
+import SectionHead from './SectionHead.astro';
+import { providers } from '../../data/providers';
+---
+<section id="providers" class="bg-lux-cream grain relative overflow-hidden py-24 md:py-32">
+  <Watermark class="-right-32 top-24 w-[560px] opacity-[0.06]" />
+  <div class="orb -left-40 bottom-10 h-[420px] w-[420px] bg-wine-900/10"></div>
+
+  <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+    <SectionHead eyebrow="Our Providers" title="Meet your heart care team." intro="Seven physicians with equal standing and one shared promise: exceptional care." />
+
+    <ul class="mt-16 flex flex-wrap justify-center gap-x-6 gap-y-14 md:mt-20">
+      {providers.map((p, i) => (
+        <li class="group w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.15rem)]" data-reveal style={`--d:${(i % 4) * 120}`}>
+          <a href={`/providers/${p.slug}`} class="block" aria-label={`View profile of Dr. ${p.first} ${p.last}`}>
+            <div class="relative aspect-square overflow-hidden rounded-xl bg-wine-900">
+              {p.photo
+                ? <img src={p.photo} alt={`Dr. ${p.first} ${p.last}`} width="800" height="800" loading="lazy" class="h-full w-full object-cover object-top transition duration-[1100ms] ease-out group-hover:scale-[1.06]" />
+                : <div class="flex h-full w-full items-center justify-center bg-lux-wine">
+                    <img src="/images/heart-white.png" alt="" class="absolute w-3/5 opacity-10" />
+                    <span class="relative font-serif text-6xl text-rose-soft">{p.first[0]}{p.last[0]}</span>
+                  </div>}
+              <span aria-hidden="true" class="absolute inset-3 rounded-lg border border-rose-soft/0 transition-colors duration-700 group-hover:border-rose-soft/90"></span>
+              <span class="absolute inset-x-0 bottom-0 translate-y-full bg-wine-900 px-5 py-4 text-center text-xs font-bold uppercase tracking-[0.22em] text-white transition-transform duration-500 group-hover:translate-y-0">View Profile →</span>
+            </div>
+          </a>
+          <div class="mt-6 text-center">
+            <h3 class="text-2xl text-wine-900">Dr. {p.first} {p.last}</h3>
+            <p class="mt-1 text-sm font-semibold tracking-wide text-crimson">{p.credentials}</p>
+            <p class="mx-auto mt-3 max-w-[16rem] text-muted">{p.title}</p>
+            <a href={`/providers/${p.slug}`} class="btn btn-dark btn-sm mt-5">View Profile</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

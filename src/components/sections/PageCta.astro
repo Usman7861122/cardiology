@@ -1,0 +1,19 @@
+---
+import Watermark from './Watermark.astro';
+import AppointmentButton from './AppointmentButton.astro';
+import { locations } from '../../data/site';
+interface Props { title?: string; text?: string }
+const { title = 'Ready to find out what is behind it?', text = 'Call any office or book online. Our team will help you choose the right next step.' } = Astro.props;
+---
+<section class="bg-lux-wine grain relative overflow-hidden py-24 text-white md:py-28">
+  <Watermark tone="light" class="-right-20 top-1/2 w-[420px] -translate-y-1/2 opacity-[0.08]" />
+  <div class="relative mx-auto max-w-3xl px-5 text-center md:px-10" data-reveal>
+    <h2 class="text-4xl md:text-5xl">{title}</h2>
+    <span class="rule mx-auto mt-7 bg-white/60"></span>
+    <p class="mt-7 text-lg text-white/85">{text}</p>
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <AppointmentButton />
+      <a href={`tel:${locations[0].phoneHref}`} class="btn btn-light">Call {locations[0].phone}</a>
+    </div>
+  </div>
+</section>

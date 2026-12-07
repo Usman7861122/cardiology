@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import AppointmentButton from '../../components/sections/AppointmentButton.astro';
+import { posts } from '../../data/patientInfo';
+import { locations, site } from '../../data/site';
+
+export function getStaticPaths() {
+  return posts.map((p, i) => ({ params: { slug: p.slug }, props: { p, more: posts.filter((_, j) => j !== i).slice(i % 4, (i % 4) + 3) } }));
+}
+const { p, more } = Astro.props;
+const phone = locations[0];
+const title = `${p.title} | Cardiology Specialists of Orange County`;
+const description = `${p.excerpt} From the cardiologists of Cardiology Specialists of Orange County in Santa Ana and Newport Beach, CA.`;
+const ld = { '@context': 'https://schema.org', '@type': 'BlogPosting', headline: p.title, datePublished: p.dateISO, author: { '@type': 'Organization', name: site.fullName }, publisher: { '@type': 'Organization', name: site.fullName }, mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).toString(), description: p.excerpt };
+---
+<BaseLayout overlayHeader title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHero eyebrow={`${p.tag} · ${p.date}`} title={p.title} accent="" city="Orange County" lede={p.excerpt} image="/images/info/blog.jpg" imageAlt={`Placeholder photo for: ${p.title}`} crumbs={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: p.tag }]} />
+
+  <article class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
+    <div class="relative mx-auto grid max-w-[1480px] gap-14 px-5 md:px-10 lg:grid-cols-12">
+      <div class="lg:col-span-8" data-reveal>
+        <p class="eyebrow">Key points</p>
+        <h2 class="mt-5 text-3xl text-wine-900 md:text-4xl">What to know.</h2>
+        <span class="rule mt-7"></span>
+        <ul class="dash-list mt-8 space-y-5 text-lg text-muted">
+          {p.points.map((x) => <li class="flex items-start gap-3"><span class="mt-3.5 h-px w-3 shrink-0 bg-crimson transition-all duration-300"></span>{x}</li>)}
+        </ul>
+        <div class="mt-10 rounded-3xl border border-wine-900/15 bg-white/70 p-7 text-muted backdrop-blur-sm">
+          <p>This article is general information, not medical advice. If you have chest pain, trouble breathing, fainting or other sudden symptoms, call 911.</p>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-4">
+          {p.service && <a href={`/services/${p.service[1]}`} class="btn btn-dark">About {p.service[0]} <span class="arrow" aria-hidden="true">→</span></a>}
+          <a href="/blog" class="btn btn-dark">All articles <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <aside class="lg:col-span-4" data-reveal>
+        <div class="lift rounded-3xl border border-wine-900/15 bg-white/70 p-8 backdrop-blur-sm">
+          <p class="eyebrow">See a cardiologist</p>
+          <p class="mt-4 text-muted">Book a visit at our Santa Ana or Newport Beach offices.</p>
+          <div class="mt-6 flex flex-col items-start gap-4"><AppointmentButton /><a href={`tel:${phone.phoneHref}`} class="btn btn-dark btn-sm">Call {phone.phone}</a></div>
+        </div>
+      </aside>
+    </div>
+  </article>
+
+  <section class="bg-lux-cream grain relative overflow-hidden py-20 md:py-24">
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div data-reveal><p class="eyebrow">Keep reading</p><h2 class="mt-5 text-3xl text-wine-900 md:text-4xl">More from our blog.</h2></div>
+      <ul class="mt-10 grid gap-5 md:grid-cols-3">
+        {more.map((m) => (
+          <li data-reveal><a href={`/blog/${m.slug}`} class="lift group flex h-full flex-col rounded-3xl border border-wine-900/15 bg-white/70 p-7 backdrop-blur-sm">
+            <time datetime={m.dateISO} class="text-xs font-bold uppercase tracking-[0.2em] text-muted">{m.date}</time>
+            <h3 class="mt-3 font-serif text-xl leading-snug text-wine-900 transition-colors group-hover:text-crimson">{m.title}</h3>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,60 @@
+---
+import Watermark from './Watermark.astro';
+import { locations } from '../../data/site';
+import { photos } from '../../data/images';
+// Soft interior photos behind the cards (generic office shots; swap for each office's own photo when available).
+const bg = [photos.waiting, photos.hallway, photos.frontDesk];
+import type { ServiceContent } from '../../data/services';
+import { getVariant, variantHref } from '../../data/serviceVariants';
+// currentId: on an office page, that office is shown first, marked, and not linked; the others link to their own pages.
+interface Props { service: ServiceContent; currentId?: string }
+const { service, currentId } = Astro.props;
+const topic = service.topic ?? service.title;
+const evalLabel = service.evalLabel ?? `${topic[0].toUpperCase()}${topic.slice(1)} evaluation`;
+const all = service.offeredAt === 'all' ? locations : locations.filter((l) => (service.offeredAt as string[]).includes(l.id));
+const offices = currentId ? [...all.filter((l) => l.id === currentId), ...all.filter((l) => l.id !== currentId)] : all;
+const pageFor = (id: string) => { const v = getVariant(service.slug, id); return v ? { href: variantHref(service.slug, v), label: v.navLabel } : undefined; };
+const maps = (l: (typeof locations)[number]) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.address1}, ${l.address2}`)}`;
+---
+<section id="locations" aria-labelledby="svc-locations-title" class="bg-lux-cream grain relative scroll-mt-28 overflow-hidden py-24 md:py-28">
+  <Watermark class="-left-24 bottom-0 w-[440px] opacity-[0.07]" />
+  <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+    <div class="mx-auto max-w-3xl text-center" data-reveal>
+      <p class="eyebrow">{service.local.eyebrow}</p>
+      <h2 id="svc-locations-title" class="mt-5 text-4xl text-wine-900 md:text-5xl">{service.local.title}</h2>
+      <span class="rule mx-auto mt-7"></span>
+      <p class="mt-7 text-lg text-muted">{service.local.text}</p>
+    </div>
+
+    <ul class="mt-14 grid gap-6 md:grid-cols-3">
+      {offices.map((l, i) => { const page = l.id === currentId ? undefined : pageFor(l.id); return (
+        <li data-reveal style={`transition-delay:${i * 90}ms`} class="lift group relative isolate flex flex-col overflow-hidden rounded-3xl border border-wine-900/15 p-7 md:p-8">
+          <img src={bg[i % bg.length]} alt="" aria-hidden="true" loading="lazy" width="1200" height="800" class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
+          <div aria-hidden="true" class="absolute inset-0 -z-10 bg-ivory/[0.9] transition-colors duration-500 group-hover:bg-ivory/[0.78]"></div>
+          <div class="flex items-center justify-between gap-3"><span class="text-xs font-bold tracking-[0.3em] text-crimson">0{i + 1}</span>{l.id === currentId && <span class="rounded-full border border-crimson/50 bg-white/70 px-3 py-1 text-[0.68rem] font-bold uppercase tracking-[0.16em] text-crimson">This office</span>}</div>
+          <h3 class="mt-3 font-serif text-2xl text-wine-900">{l.label}</h3>
+          {l.short !== l.label && <p class="text-sm font-bold uppercase tracking-[0.16em] text-muted">{l.short}</p>}
+          <address class="mt-5 not-italic leading-relaxed text-wine-900">{l.address1}<br />{l.address2}</address>
+          <a href={`tel:${l.phoneHref}`} class="relative z-10 mt-3 w-fit font-bold text-wine-900 transition hover:text-crimson">{l.phone}</a>
+          <ul class="dash-list mt-5 space-y-2 text-sm text-muted">
+            <li class="flex items-start gap-2"><span class="mt-2 h-px w-3 shrink-0 bg-crimson"></span>{evalLabel}</li>
+            <li class="flex items-start gap-2"><span class="mt-2 h-px w-3 shrink-0 bg-crimson"></span>On-site, non-invasive testing</li>
+            {service.specialAt && l.id === service.specialAt.locationId && <li class="flex items-start gap-2 font-bold text-wine-900"><span class="mt-2 h-px w-3 shrink-0 bg-crimson"></span>External counterpulsation (ECP) therapy</li>}
+          </ul>
+          {page && <a href={page.href} class="mt-6 inline-flex items-center gap-2 font-serif text-lg text-wine-900 transition-colors duration-300 after:absolute after:inset-0 after:z-0 after:content-[''] hover:text-crimson group-hover:text-crimson">{page.label}<span aria-hidden="true" class="text-crimson transition-transform duration-300 group-hover:translate-x-2">→</span></a>}
+          <div class="relative z-10 mt-auto flex flex-wrap gap-3 pt-7">
+            <a href={maps(l)} target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Directions <span class="arrow" aria-hidden="true">→</span></a>
+            <a href={`tel:${l.phoneHref}`} class="btn btn-dark btn-sm">Call</a>
+          </div>
+        </li>
+      ); })}
+    </ul>
+
+    <div class="mx-auto mt-14 max-w-3xl text-center" data-reveal>
+      <p class="eyebrow">Serving patients from</p>
+      <ul class="mt-5 flex flex-wrap justify-center gap-2.5">
+        {service.nearby.map((c) => <li class="rounded-full border border-wine-900/20 bg-white/60 px-4 py-1.5 text-sm text-wine-900 transition duration-300 hover:-translate-y-0.5 hover:border-crimson hover:bg-white hover:text-crimson">{c}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

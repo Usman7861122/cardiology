@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/sections/PageHero.astro';
+import Watermark from '../../../components/sections/Watermark.astro';
+import AboutMore from '../../../components/sections/AboutMore.astro';
+import { hospitals } from '../../../data/about';
+import { providers } from '../../../data/providers';
+
+const title = 'Hospital Affiliations | Hoag & St. Joseph | Cardiology Specialists of Orange County';
+const description = 'Our cardiologists are affiliated with Hoag Hospital in Newport Beach, Hoag Hospital Irvine and St. Joseph Hospital of Orange.';
+const ld = { '@context': 'https://schema.org', '@type': 'MedicalWebPage', name: 'Affiliations', description, url: new URL(Astro.url.pathname, Astro.site).toString() };
+---
+<BaseLayout overlayHeader title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHero eyebrow="Affiliations" title="Connected to Orange County’s" accent="leading hospitals." city="Orange County" lede="We are affiliated with Hoag Hospital in Newport Beach and Irvine, and with St. Joseph Hospital of Orange." image="/images/about/affiliations.jpg" imageAlt="Placeholder photo: hospital building" crumbs={[{ label: 'Home', href: '/' }, { label: 'About Practice', href: '/about' }, { label: 'Affiliations' }]} />
+
+  <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
+    <Watermark class="-left-28 bottom-0 w-[460px] opacity-[0.06]" />
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="max-w-3xl" data-reveal>
+        <p class="eyebrow">Our hospitals</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Three hospitals, one continuous standard of care.</h2>
+        <span class="rule mt-7"></span>
+        <p class="mt-7 text-lg text-muted">If you need a procedure or hospital care, your cardiologist can often follow you from our office to the hospital. That keeps your care connected.</p>
+      </div>
+      <ul class="mt-14 grid gap-6 md:grid-cols-3">
+        {hospitals.map((h, i) => (
+          <li data-reveal style={`transition-delay:${i * 90}ms`} class="lift group relative isolate flex flex-col overflow-hidden rounded-3xl border border-wine-900/15 p-8">
+            <img src={`/images/about/news-${i + 1}.jpg`} alt="" aria-hidden="true" loading="lazy" width="1200" height="800" class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110" />
+            <div aria-hidden="true" class="absolute inset-0 -z-10 bg-ivory/[0.9] transition-colors duration-500 group-hover:bg-ivory/[0.78]"></div>
+            <span class="text-xs font-bold tracking-[0.3em] text-crimson">0{i + 1}</span>
+            <h3 class="mt-3 font-serif text-3xl text-wine-900">{h.name}</h3>
+            <p class="text-sm font-bold uppercase tracking-[0.16em] text-muted">{h.place}</p>
+            <p class="mt-5 text-muted">{h.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-lux-cream grain relative overflow-hidden py-24 md:py-28">
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <div class="max-w-2xl">
+          <p class="eyebrow">Our physicians</p>
+          <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Meet the doctors who care for you.</h2>
+          <span class="rule mt-7"></span>
+        </div>
+        <a href="/providers" class="btn btn-dark">All Providers <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <ul class="mt-12 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-7">
+        {providers.map((o) => (
+          <li data-reveal>
+            <a href={`/providers/${o.slug}`} class="group block text-center" aria-label={`View profile of Dr. ${o.first} ${o.last}`}>
+              <div class="relative aspect-square overflow-hidden rounded-2xl bg-wine-900">
+                {o.photo
+                  ? <img src={o.photo} alt={`Dr. ${o.first} ${o.last}`} width="400" height="400" loading="lazy" class="h-full w-full object-cover object-top transition duration-[1100ms] ease-out group-hover:scale-[1.06]" />
+                  : <div class="flex h-full w-full items-center justify-center bg-lux-wine font-serif text-4xl text-rose-soft">{o.first[0]}{o.last[0]}</div>}
+                <span aria-hidden="true" class="absolute inset-2 rounded-xl border border-white/0 transition-colors duration-700 group-hover:border-white/90"></span>
+              </div>
+              <p class="mt-3 font-serif text-lg text-wine-900 transition-colors group-hover:text-crimson">Dr. {o.first} {o.last}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <AboutMore exclude="affiliations" />
+</BaseLayout>

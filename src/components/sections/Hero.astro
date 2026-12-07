@@ -1,0 +1,61 @@
+---
+import HeroText from '../react/HeroText.tsx';
+import { site } from '../../data/site';
+---
+<section class="relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-wine-950" aria-label="Welcome">
+  <video id="hero-video" class="absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline preload="auto"
+    poster={`${site.videoCdn}/cardio-hero-poster.jpg`} aria-hidden="true" data-cdn={site.videoCdn}>
+    <source src="/video/cardio-hero-1080.mp4" type="video/mp4" />
+  </video>
+
+  <!-- Clean video: no tint, no dark overlay. -->
+  <div class="absolute inset-x-0 bottom-0 mx-auto flex max-w-[1480px] items-end justify-between gap-8 px-5 pb-12 md:px-10 md:pb-16">
+    <div class="max-w-3xl"><HeroText client:load /></div>
+
+    <div class="hidden flex-col items-end gap-5 md:flex">
+      <div class="rounded-2xl border border-white/45 bg-white/15 px-6 py-4 text-white backdrop-blur-md [text-shadow:0_1px_14px_rgba(0,0,0,0.45)]">
+        <p class="font-serif text-3xl leading-none">{site.rating.score}<span class="text-base text-white/80"> / 5</span></p>
+        <p class="mt-2 text-xs uppercase tracking-[0.2em] text-white/90">{site.rating.count.toLocaleString('en-US')} patient reviews</p>
+      </div>
+      <button id="hero-toggle" type="button" aria-label="Pause background video" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/45 bg-white/15 text-white backdrop-blur-md transition hover:bg-white hover:text-wine-900">
+        <svg id="ico-pause" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+        <svg id="ico-play" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="pointer-events-none absolute bottom-0 left-1/2 hidden h-14 w-px -translate-x-1/2 overflow-hidden lg:block" aria-hidden="true">
+    <span class="block h-full w-full animate-cue bg-rose-soft"></span>
+  </div>
+</section>
+
+<script>
+  const v = document.getElementById('hero-video') as HTMLVideoElement | null;
+  if (v) {
+    // Pick the best quality the screen can show. 4K only on big / high-density screens and when Data Saver is off.
+    const cdn = v.dataset.cdn;
+    const saveData = (navigator as any).connection?.saveData;
+    const wants4k = window.innerWidth * (window.devicePixelRatio || 1) >= 2400 && !saveData;
+    const tiers = [
+      wants4k && cdn && `${cdn}/cardio-hero-4k.mp4`,
+      cdn && `${cdn}/cardio-hero-1080.mp4`,
+      '/video/cardio-hero-1080.mp4', // local fallback
+    ].filter(Boolean) as string[];
+    let i = 0;
+    const load = () => { v.src = tiers[i]; v.load(); v.play().catch(() => {}); };
+    v.addEventListener('error', () => { if (i < tiers.length - 1) { i++; load(); } });
+    v.querySelectorAll('source').forEach((s) => s.remove());
+    load();
+
+    const btn = document.getElementById('hero-toggle');
+    const pause = document.getElementById('ico-pause');
+    const play = document.getElementById('ico-play');
+    btn?.addEventListener('click', () => {
+      if (v.paused) { v.play(); } else { v.pause(); }
+      pause?.classList.toggle('hidden', v.paused);
+      play?.classList.toggle('hidden', !v.paused);
+      btn.setAttribute('aria-label', v.paused ? 'Play background video' : 'Pause background video');
+    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.pause(); }
+  }
+</script>

@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/sections/PageHero.astro';
+import Watermark from '../../../components/sections/Watermark.astro';
+import AboutMore from '../../../components/sections/AboutMore.astro';
+import { accreditations } from '../../../data/about';
+import { locations } from '../../../data/site';
+
+const lab = locations[0];
+const title = 'Accreditation | Accredited Cardiology Lab in Santa Ana, CA | Cardiology Specialists of Orange County';
+const description = 'Our Non-Invasive Laboratory in Santa Ana is accredited in vascular, echocardiography and nuclear testing by the Intersocietal Commission (ICAVL, ICAEL and ICANL).';
+const ld = { '@context': 'https://schema.org', '@type': 'MedicalWebPage', name: 'Accreditation', description, url: new URL(Astro.url.pathname, Astro.site).toString() };
+---
+<BaseLayout overlayHeader title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHero eyebrow="Accreditation" title="A heart lab with" accent="national accreditation." city="Santa Ana" lede="Our Non-Invasive Laboratory in Santa Ana has earned several accreditations from respected medical institutions." image="/images/about/accreditation.jpg" imageAlt="Placeholder photo: non-invasive cardiology laboratory" crumbs={[{ label: 'Home', href: '/' }, { label: 'About Practice', href: '/about' }, { label: 'Accreditation' }]} phone={lab.phone} phoneHref={lab.phoneHref} />
+
+  <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
+    <Watermark class="-right-28 top-10 w-[460px] opacity-[0.06]" />
+    <div class="relative mx-auto grid max-w-[1480px] items-center gap-14 px-5 md:px-10 lg:grid-cols-12">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="eyebrow">Our Non-Invasive Laboratory</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Quality you can count on.</h2>
+        <span class="rule mt-7"></span>
+        <div class="mt-7 space-y-5 text-lg text-muted">
+          <p>The Non-Invasive Laboratory at our Santa Ana office has received accreditation in three areas of testing. Each one is awarded by an independent commission after a careful review of the lab’s staff, equipment and results.</p>
+          <p>Our lab is one of only a small number of cardiology labs in the United States, Canada and Puerto Rico to earn this recognition. It reflects our commitment to high quality patient care and to accurate diagnostic testing.</p>
+        </div>
+        <address class="mt-8 not-italic text-wine-900">
+          <p class="font-serif text-xl">{lab.label} office</p>
+          <p class="mt-1 text-muted">{lab.address1}, {lab.address2}</p>
+          <a href={`tel:${lab.phoneHref}`} class="mt-1 inline-block font-bold transition hover:text-crimson">{lab.phone}</a>
+        </address>
+      </div>
+      <div class="lg:col-span-5" data-reveal>
+        <div class="zoom relative mx-auto aspect-[3/4] max-w-[420px] overflow-hidden rounded-[2rem] border border-wine-900/15">
+          <img src="/images/about/certificate.jpg" alt="Placeholder photo: accreditation certificate" width="1200" height="1600" loading="lazy" class="h-full w-full object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-lux-wine grain relative overflow-hidden py-24 md:py-28">
+    <div class="orb -left-32 top-10 h-[360px] w-[360px] bg-crimson/25"></div>
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="max-w-3xl" data-reveal>
+        <p class="eyebrow eyebrow-light">Three accreditations</p>
+        <h2 class="mt-5 text-4xl text-white md:text-5xl">Recognized in vascular, echo and nuclear testing.</h2>
+        <span class="rule mt-7 bg-white/60"></span>
+      </div>
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        {accreditations.map((a, i) => (
+          <li data-reveal style={`transition-delay:${i * 90}ms`} class="lift-dark rounded-3xl border border-white/25 bg-white/5 p-8">
+            <p class="font-serif text-5xl text-crimson-bright">{a.abbr}</p>
+            <h3 class="mt-5 font-serif text-xl leading-snug text-white">{a.name}</h3>
+            <p class="mt-4 text-white/80">{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-lux-cream grain relative overflow-hidden py-24 md:py-28">
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="max-w-3xl" data-reveal>
+        <p class="eyebrow">What it means for you</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">More confidence in your results.</h2>
+        <span class="rule mt-7"></span>
+        <p class="mt-7 text-lg text-muted">Accredited labs are reviewed against national standards. That gives you and your doctor added confidence that your test is done carefully and read correctly.</p>
+      </div>
+      <ul class="mt-10 flex flex-wrap gap-4">
+        {[['Echocardiogram', 'echocardiogram'], ['Arterial / Venous Ultrasound', 'arterial-venous-ultrasound'], ['Stress Testing', 'stress-testing']].map(([l, s]) => (
+          <li data-reveal><a href={`/services/${s}`} class="lift group inline-flex items-center gap-3 rounded-full border border-wine-900/20 bg-white/70 px-6 py-3 font-serif text-lg text-wine-900 backdrop-blur-sm">{l}<span aria-hidden="true" class="text-crimson transition-transform duration-300 group-hover:translate-x-1.5">→</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <AboutMore exclude="accreditation" />
+</BaseLayout>

@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import ServiceLocations from './ServiceLocations.astro';
+import AppointmentButton from './AppointmentButton.astro';
+import Watermark from './Watermark.astro';
+import ScrollTimeline from '../react/ScrollTimeline.tsx';
+import type { ServiceContent } from '../../data/services';
+import { getVariant } from '../../data/serviceVariants';
+import { locations } from '../../data/site';
+
+// One page body for the general service page AND each office version.
+// With a locationId, the office text, photos, FAQs, phone and nearby cities replace the general ones.
+interface Props { service: ServiceContent; locationId?: string }
+const { service, locationId } = Astro.props;
+const v = locationId ? getVariant(service.slug, locationId) : undefined;
+const office = locationId ? locations.find((l) => l.id === locationId) : undefined;
+const s: ServiceContent = v
+  ? {
+      ...service,
+      metaTitle: v.metaTitle, metaDescription: v.metaDescription, eyebrow: v.eyebrow, lede: v.lede,
+      photos: v.photos,
+      whatIs: v.whatIs,
+      candidates: { ...service.candidates, ...v.candidates },
+      local: v.local,
+      path: { ...service.path, text: v.pathText },
+      faqs: v.faqs,
+      nearby: v.nearby,
+    }
+  : service;
+const phone = office ?? locations[0];
+const city = v ? v.city : 'Santa Ana & Newport Beach';
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: s.category, href: `/contents/${s.category.toLowerCase().replace(/ /g, '-')}` },
+  v ? { label: s.title, href: `/services/${s.slug}` } : { label: s.title },
+  ...(v ? [{ label: v.navLabel.replace(/^.*? in /, '') }] : []),
+];
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'MedicalWebPage', name: s.metaTitle, description: s.metaDescription, audience: 'Patient' },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+  ...(office ? [{ '@context': 'https://schema.org', '@type': 'MedicalClinic', name: `Cardiology Specialists of Orange County, ${office.label}`, telephone: office.phoneHref, address: { '@type': 'PostalAddress', streetAddress: office.address1, addressLocality: office.address2.split(',')[0], addressRegion: 'CA' } }] : []),
+];
+const dot = 'mt-2.5 h-px w-3 shrink-0 bg-crimson';
+---
+<BaseLayout overlayHeader title={s.metaTitle} description={s.metaDescription}>
+  {ld.map((o) => <script slot="head" type="application/ld+json" set:html={JSON.stringify(o)} />)}
+
+  <!-- 0. Title band -->
+  <PageHero
+    eyebrow={s.eyebrow} title={v ? v.h1.title : s.title} accent={v?.h1.accent} city={city} lede={s.lede} areas={s.nearby.slice(0, 6)}
+    image={s.photos.hero.src} imageAlt={s.photos.hero.alt} imagePosition={s.photos.hero.position}
+    crumbs={crumbs} phone={phone.phone} phoneHref={phone.phoneHref}
+  />
+
+  <!-- 1. Overview: text left, photo right, Book + phone buttons -->
+  <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-32">
+    <Watermark class="-left-28 top-10 w-[440px] opacity-[0.06]" />
+    <div class="relative mx-auto grid max-w-[1480px] items-center gap-14 px-5 md:px-10 lg:grid-cols-12 lg:gap-20">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="eyebrow">Overview</p>
+        <h2 class="mt-5 max-w-2xl text-4xl text-wine-900 md:text-5xl">{s.whatIs.title}</h2>
+        <span class="rule mt-7"></span>
+        <div class="mt-7 max-w-2xl space-y-5 text-lg text-muted">{s.whatIs.text.map((p) => <p>{p}</p>)}</div>
+        <h3 class="mt-10 font-serif text-2xl text-wine-900">{s.whatIs.sub.title}</h3>
+        <div class="mt-4 max-w-2xl space-y-5 text-muted">{s.whatIs.sub.text.map((p) => <p>{p}</p>)}</div>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <AppointmentButton class="btn-appt-light" label="Book Appointment" />
+          <a href={`tel:${phone.phoneHref}`} class="btn btn-dark">Call {phone.phone}</a>
+        </div>
+      </div>
+      <div class="relative mx-auto w-full max-w-[560px] lg:col-span-5 lg:max-w-none" data-reveal>
+        <div aria-hidden="true" class="absolute -bottom-5 -right-5 h-full w-full rounded-3xl border border-crimson/40"></div>
+        <div class="zoom relative aspect-square overflow-hidden rounded-3xl shadow-[0_40px_90px_-40px_rgba(43,11,17,0.55)]">
+          <img src={s.photos.overview.src} alt={s.photos.overview.alt} width="1200" height="1200" loading="lazy" class="h-full w-full object-cover" style="object-position:35% 50%" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Is it right for you (dark): photo left, two lists -->
+  <section class="bg-lux-wine grain relative overflow-hidden py-24 text-white md:py-32">
+    <Watermark tone="light" class="-right-24 bottom-0 w-[460px] opacity-[0.07]" />
+    <div class="relative mx-auto grid max-w-[1480px] items-center gap-14 px-5 md:px-10 lg:grid-cols-12 lg:gap-20">
+      <div class="relative mx-auto w-full max-w-[560px] lg:col-span-5 lg:max-w-none" data-reveal>
+        <div class="zoom relative aspect-square overflow-hidden rounded-3xl">
+          <img src={s.photos.candidates.src} alt={s.photos.candidates.alt} width="1200" height="1200" loading="lazy" class="h-full w-full object-cover" style="object-position:30% 50%" />
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <div data-reveal>
+          <p class="eyebrow eyebrow-light">Is it right for you</p>
+          <h2 class="mt-5 text-4xl md:text-5xl">{s.candidates.title}</h2>
+          <span class="rule mt-7 bg-white/60"></span>
+          <p class="mt-7 max-w-2xl text-lg text-white/85">{s.candidates.text}</p>
+        </div>
+        <div class="mt-10 grid gap-5 md:grid-cols-2">
+          <div data-reveal class="lift-dark rounded-3xl border border-white/20 bg-white/5 p-7 backdrop-blur-sm">
+            <h3 class="font-serif text-xl">{s.candidates.conditionsTitle}</h3>
+            <ul class="dash-list dash-list-dark mt-4 space-y-3 text-white/90">{s.candidates.conditions.map((c) => <li class="flex gap-3"><span class="mt-2.5 h-px w-3 shrink-0 bg-white/70"></span>{c}</li>)}</ul>
+          </div>
+          <div data-reveal style="transition-delay:90ms" class="lift-dark rounded-3xl border border-white/20 bg-white/5 p-7 backdrop-blur-sm">
+            <h3 class="font-serif text-xl">{s.candidates.symptomsTitle}</h3>
+            <ul class="dash-list dash-list-dark mt-4 space-y-3 text-white/90">{s.candidates.symptoms.map((c) => <li class="flex gap-3"><span class="mt-2.5 h-px w-3 shrink-0 bg-white/70"></span>{c}</li>)}</ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Local section: all offices + nearby cities -->
+  <ServiceLocations service={s} currentId={locationId} />
+
+  <!-- 4. Treatment options: four cards in a hairline grid -->
+  <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-32">
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="max-w-3xl" data-reveal>
+        <p class="eyebrow">Treatment</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">{s.treatments.title}</h2>
+        <span class="rule mt-7"></span>
+        <p class="mt-7 text-lg text-muted">{s.treatments.text}</p>
+      </div>
+      <ul class="mt-14 grid gap-px overflow-hidden rounded-3xl border border-wine-900/15 bg-wine-900/15 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+        {s.treatments.cards.map((c, i) => (
+          <li class="group relative flex flex-col overflow-hidden bg-ivory/95 p-8 transition duration-500 hover:bg-white before:absolute before:inset-x-0 before:top-0 before:h-0.5 before:origin-left before:scale-x-0 before:bg-crimson before:transition-transform before:duration-500 hover:before:scale-x-100">
+            <span class="text-xs font-bold tracking-[0.3em] text-crimson">0{i + 1}</span>
+            <h3 class="mt-4 font-serif text-2xl text-wine-900 transition-colors duration-300 group-hover:text-crimson">{c.title}</h3>
+            {c.items && <ul class="dash-list mt-5 space-y-2 text-sm text-muted">{c.items.map((it) => <li class="flex gap-3"><span class={dot}></span>{it}</li>)}</ul>}
+            {c.blurbs && <ul class="mt-5 space-y-4">{c.blurbs.map((b) => <li><p class="font-bold text-wine-900">{b.title}</p><p class="mt-1 text-sm text-muted">{b.text}</p></li>)}</ul>}
+            {c.note && <p class="mt-5 text-sm leading-relaxed text-muted">{c.note}</p>}
+            {c.locationId && <p class="mt-auto pt-6 text-xs font-bold uppercase tracking-[0.18em] text-crimson">Offered at our {locations.find((l) => l.id === c.locationId)?.label} office</p>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. Path: text left, scroll timeline right -->
+  <section class="bg-lux-cream grain relative overflow-hidden py-24 md:py-32">
+    <Watermark class="-right-28 top-10 w-[440px] opacity-[0.06]" />
+    <div class="relative mx-auto grid max-w-[1480px] gap-14 px-5 md:px-10 lg:grid-cols-12 lg:gap-20">
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-36" data-reveal>
+          <p class="eyebrow">What to expect</p>
+          <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">{s.path.title}</h2>
+          <span class="rule mt-7"></span>
+          <p class="mt-7 max-w-md text-lg text-muted">{s.path.text}</p>
+        </div>
+      </div>
+      <div class="lg:col-span-7"><ScrollTimeline client:visible steps={s.path.steps} /></div>
+    </div>
+  </section>
+
+  <!-- 6. Safety (left) and FAQ (right) -->
+  <section id="faq" class="bg-lux-ivory grain relative scroll-mt-28 overflow-hidden py-24 md:py-32">
+    <div class="relative mx-auto grid max-w-[1480px] gap-14 px-5 md:px-10 lg:grid-cols-12 lg:gap-20">
+      <div class="lg:col-span-5" data-reveal>
+        <div class="lift rounded-3xl border border-crimson/40 bg-white/80 p-8 backdrop-blur-sm">
+          <div class="flex items-center gap-3 text-crimson">
+            <svg class="h-7 w-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l9.5 17h-19L12 3z" stroke-linejoin="round" /><path d="M12 10v4.5M12 17.4v.1" stroke-linecap="round" /></svg>
+            <p class="eyebrow">Safety</p>
+          </div>
+          <h2 class="mt-4 font-serif text-3xl text-wine-900">{s.safety.title}</h2>
+          <p class="mt-4 text-muted">{s.safety.text}</p>
+          <ul class="dash-list mt-5 space-y-3 text-wine-900">{s.safety.points.map((p) => <li class="flex gap-3"><span class={dot}></span>{p}</li>)}</ul>
+        </div>
+      </div>
+      <div class="lg:col-span-7">
+        <div data-reveal>
+          <p class="eyebrow">Questions</p>
+          <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Common questions.</h2>
+          <span class="rule mt-7"></span>
+        </div>
+        <div class="mt-10 space-y-4">
+          {s.faqs.map((f) => (
+            <details data-reveal class="group rounded-2xl border border-wine-900/15 bg-white/60 px-6 py-5 backdrop-blur-sm transition duration-300 hover:border-crimson hover:bg-white hover:shadow-[0_20px_45px_-30px_rgba(43,11,17,0.45)] open:border-crimson open:bg-white">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 font-serif text-lg text-wine-900 transition-colors hover:text-crimson [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span aria-hidden="true" class="text-2xl leading-none text-crimson transition-transform duration-300 group-open:rotate-45">+</span>
+              </summary>
+              <p class="mt-4 max-w-2xl text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Other services -->
+  <section aria-labelledby="other-title" class="bg-lux-cream grain relative overflow-hidden py-20 md:py-24">
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div data-reveal>
+        <p class="eyebrow">More care</p>
+        <h2 id="other-title" class="mt-4 text-3xl text-wine-900 md:text-4xl">Other services</h2>
+      </div>
+      <ul class="mt-8 grid gap-px overflow-hidden rounded-3xl border border-wine-900/15 bg-wine-900/15 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+        {s.related.map((r) => (
+          <li><a href={r.href} class="group flex items-center justify-between bg-ivory/95 px-7 py-6 font-serif text-xl text-wine-900 transition hover:bg-white hover:text-crimson">{r.label}<span aria-hidden="true" class="text-crimson transition-transform duration-300 group-hover:translate-x-2">→</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

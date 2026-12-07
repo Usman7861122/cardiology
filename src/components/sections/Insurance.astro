@@ -1,0 +1,34 @@
+---
+import Watermark from './Watermark.astro';
+import SectionHead from './SectionHead.astro';
+import { insurance } from '../../data/site';
+// Any file in src/assets/insurance/ named <slug>.(svg|png|webp|jpg) is picked up here.
+const files = import.meta.glob('../../assets/insurance/*.{svg,png,webp,jpg,jpeg}', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+const logoFor = (slug: string) => Object.entries(files).find(([path]) => path.split('/').pop()!.replace(/\.[^.]+$/, '') === slug)?.[1];
+const items = insurance.map((p) => ({ ...p, logo: logoFor(p.slug) }));
+const loop = [...items, ...items];
+---
+<section id="insurance" class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-32">
+  <Watermark class="-left-24 top-6 w-[440px] opacity-[0.06]" />
+  <div class="orb -right-24 bottom-0 h-[340px] w-[340px] bg-wine-900/10"></div>
+
+  <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+    <SectionHead center eyebrow="Insurance" title="Insurance we cover." intro="We work with many leading plans. Don't see yours? Call any office and we will gladly check your coverage." />
+  </div>
+
+  <div class="relative mt-14 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]" data-reveal>
+    <ul class="flex w-max animate-marquee gap-5 hover:[animation-play-state:paused] focus-within:[animation-play-state:paused]">
+      {loop.map((p, i) => (
+        <li aria-hidden={i >= items.length ? 'true' : undefined} class="flex h-28 w-64 shrink-0 items-center justify-center rounded-xl border border-wine-900/20 bg-white/50 px-6 text-center backdrop-blur-sm transition hover:border-crimson hover:bg-white">
+          {p.logo
+            ? <img src={p.logo} alt={p.name} class="max-h-[4.5rem] w-auto max-w-[12rem] object-contain" loading="lazy" />
+            : <span class="font-serif text-xl tracking-wide text-wine-900">{p.name}</span>}
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="relative mt-12 text-center" data-reveal>
+    <a href="/contact" class="btn btn-dark">Verify My Coverage <span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>

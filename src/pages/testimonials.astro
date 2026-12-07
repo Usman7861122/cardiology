@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/sections/PageHero.astro';
+import Watermark from '../components/sections/Watermark.astro';
+import AppointmentButton from '../components/sections/AppointmentButton.astro';
+import { reviewSummaries } from '../data/patientInfo';
+import { locations, site } from '../data/site';
+
+const title = 'Patient Testimonials & Reviews | Cardiology Specialists of Orange County | Santa Ana & Newport Beach, CA';
+const description = `Read what patients say about our cardiologists in Santa Ana and Newport Beach. Rated ${site.rating.score} out of 5 from ${site.rating.count.toLocaleString()} reviews.`;
+const phone = locations[0];
+const ld = { '@context': 'https://schema.org', '@type': 'MedicalClinic', name: site.fullName, url: new URL('/', Astro.site).toString(), aggregateRating: { '@type': 'AggregateRating', ratingValue: site.rating.score, bestRating: 5, reviewCount: site.rating.count } };
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
+---
+<BaseLayout overlayHeader title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <PageHero eyebrow="Testimonials" title="What our patients" accent="say about us." city="Orange County" lede={`Rated ${site.rating.score} out of 5 from ${site.rating.count.toLocaleString()} patient reviews.`} image="/images/info/testimonials.jpg" imageAlt="Placeholder photo: smiling patient with her cardiologist" crumbs={[{ label: 'Home', href: '/' }, { label: 'Testimonials' }]} />
+
+  <section class="bg-lux-wine grain relative overflow-hidden py-20 md:py-24">
+    <div class="orb -right-32 top-0 h-[360px] w-[360px] bg-crimson/25"></div>
+    <div class="relative mx-auto grid max-w-[1480px] items-center gap-10 px-5 md:px-10 md:grid-cols-3" data-reveal>
+      <div class="text-center md:text-left">
+        <p class="font-serif text-7xl text-white">{site.rating.score}</p>
+        <p class="mt-2 text-2xl tracking-[0.2em] text-crimson-bright" aria-label={`${site.rating.score} out of 5 stars`}>★★★★★</p>
+      </div>
+      <div class="text-center md:col-span-2 md:text-left">
+        <p class="font-serif text-3xl text-white md:text-4xl">{site.rating.count.toLocaleString()} patient reviews</p>
+        <p class="mt-3 max-w-xl text-white/80">Our patients rate their care and our staff. Below are short summaries of some recent reviews. The full reviews are on our live review page.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-lux-ivory grain relative overflow-hidden py-24 md:py-28">
+    <Watermark class="-left-28 bottom-0 w-[460px] opacity-[0.06]" />
+    <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
+      <div class="max-w-3xl" data-reveal>
+        <p class="eyebrow">Recent reviews</p>
+        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Kind words, and honest feedback.</h2>
+        <span class="rule mt-7"></span>
+      </div>
+      <ul class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {reviewSummaries.map((r, i) => (
+          <li data-reveal style={`transition-delay:${(i % 3) * 80}ms`} class="lift flex flex-col rounded-3xl border border-wine-900/15 bg-white/70 p-8 backdrop-blur-sm">
+            <p class="text-xl tracking-[0.2em] text-crimson" aria-label={`${r.stars} out of 5 stars`}>{stars(r.stars)}</p>
+            <p class="mt-4 font-serif text-xl leading-snug text-wine-900">{r.text}</p>
+            <p class="mt-auto pt-6 text-sm font-bold uppercase tracking-[0.16em] text-muted">{r.who} · {r.date}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8 text-sm text-muted">Summaries are written in our own words from reviews on our practice profile.</p>
+    </div>
+  </section>
+
+  <section class="bg-lux-cream grain relative overflow-hidden py-20 md:py-24">
+    <div class="relative mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-8 px-5 md:px-10" data-reveal>
+      <h2 class="max-w-xl text-3xl text-wine-900 md:text-4xl">Join our many happy patients.</h2>
+      <div class="flex flex-wrap gap-4"><AppointmentButton /><a href={`tel:${phone.phoneHref}`} class="btn btn-dark">Call {phone.phone}</a></div>
+    </div>
+  </section>
+</BaseLayout>
