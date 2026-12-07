@@ -376,7 +376,7 @@ export const diagnosticDefs: Def[] = [
     metaDesc: 'A painless ultrasound that shows how blood moves through your arteries and veins. On site in Santa Ana and Newport Beach, under an hour, no downtime.',
     eyebrow: 'Diagnostic Testing',
     lede: 'A painless ultrasound shows how blood moves through your arteries and veins, and finds blockages and circulation problems.',
-    alts: ['Technician performing a vascular ultrasound on a patient's leg', 'Middle-aged man having a vascular ultrasound exam', 'Senior man lying on a hospital bed for a vascular scan'],
+    alts: ['Technician performing a vascular ultrasound on a patient’s leg', 'Middle-aged man having a vascular ultrasound exam', 'Senior man lying on a hospital bed for a vascular scan'],
     whatIs: {
       title: 'See how your blood flows.',
       text: [
@@ -438,7 +438,7 @@ export const diagnosticDefs: Def[] = [
         title: 'Blood flow answers in Santa Ana.',
         text: ['Leg pain, swelling or varicose veins all raise one question: how is the blood moving? Our Santa Ana office answers it with ultrasound.', 'The test is done in the office, takes under an hour and has no downtime.'],
         extra: { q: 'Can I drive home after the test?', a: 'Yes. There is no downtime, and most people go back to normal activities unless the cardiologist advises otherwise.' },
-        alts: ['Technician performing a vascular ultrasound on a patient's leg', 'Doctor scanning a patient's arm with an ultrasound probe', 'Vascular ultrasound screen and probe during a scan'],
+        alts: ['Technician performing a vascular ultrasound on a patient’s leg', 'Doctor scanning a patient’s arm with an ultrasound probe', 'Vascular ultrasound screen and probe during a scan'],
       },
       'newport-von-karman': {
         meta: 'Arterial and venous ultrasound at our Von Karman Ave. office in Newport Beach, CA 92660.',
@@ -446,7 +446,7 @@ export const diagnosticDefs: Def[] = [
         title: 'See your circulation clearly.',
         text: ['At Von Karman we check arteries and veins for blockages, clots and weak vein valves, using a gentle ultrasound.', 'Your cardiologist reviews the pictures and explains them right away.'],
         extra: { q: 'Does it help with varicose veins?', a: 'Yes. It shows whether varicose veins are linked to chronic venous insufficiency, and helps plan treatment.' },
-        alts: ['Close-up of an ultrasound probe on a patient's leg', 'Middle-aged man having a vascular ultrasound exam', 'Hand holding an ultrasound probe on the leg'],
+        alts: ['Close-up of an ultrasound probe on a patient’s leg', 'Middle-aged man having a vascular ultrasound exam', 'Hand holding an ultrasound probe on the leg'],
       },
       'newport-superior': {
         meta: 'Arterial and venous ultrasound at our Superior Ave. office in Newport Beach, CA 92663.',

@@ -14,7 +14,7 @@ export const conditionDefs: Def[] = [
     metaDesc: 'Board certified cardiologists diagnose and treat atrial fibrillation, lower stroke risk and control heart rate. Santa Ana and Newport Beach offices.',
     eyebrow: 'Heart Condition',
     lede: 'AFib is the most common irregular heartbeat. We find it, control it and lower the stroke risk that comes with it.',
-    alts: ['Cardiologist talking with a patient about his heart rhythm', 'Doctor listening to a patient's heart with a stethoscope', 'Cardiologist writing notes beside a blood pressure cuff'],
+    alts: ['Cardiologist talking with a patient about his heart rhythm', 'Doctor listening to a patient’s heart with a stethoscope', 'Cardiologist writing notes beside a blood pressure cuff'],
     whatIs: {
       title: 'What is atrial fibrillation?',
       text: [
@@ -84,7 +84,7 @@ export const conditionDefs: Def[] = [
         title: 'Living well with AFib.',
         text: ['AFib is common, and it is manageable. Our Von Karman team looks for the cause and treats it, along with the heartbeat itself.', 'We explain your stroke risk plainly, and what we can do about it.'],
         extra: { q: 'Can caffeine affect AFib?', a: 'For some patients, yes. Your cardiologist may suggest avoiding caffeine if it seems to trigger your symptoms.' },
-        alts: ['Doctor in a white coat talking with a senior patient in the clinic', 'Doctor listening to a patient's heart with a stethoscope', 'Senior man with a cane holding his chest at home'],
+        alts: ['Doctor in a white coat talking with a senior patient in the clinic', 'Doctor listening to a patient’s heart with a stethoscope', 'Senior man with a cane holding his chest at home'],
       },
       'newport-superior': {
         meta: 'Atrial fibrillation (AFib) care at our Superior Ave. office in Newport Beach, CA 92663.',
@@ -104,7 +104,7 @@ export const conditionDefs: Def[] = [
     metaDesc: 'Board certified cardiologists diagnose and treat arrhythmias: fast, slow or irregular heartbeats. On-site testing in Santa Ana and Newport Beach.',
     eyebrow: 'Heart Condition',
     lede: 'An arrhythmia is a problem with the rhythm or rate of your heartbeat. We find the cause and treat it.',
-    alts: ['Cardiologist showing an ECG printout to a young woman', 'Doctor holding an ECG printout in front of a patient with chest electrodes', 'Doctor with a stethoscope checking a young woman's pulse'],
+    alts: ['Cardiologist showing an ECG printout to a young woman', 'Doctor holding an ECG printout in front of a patient with chest electrodes', 'Doctor with a stethoscope checking a young woman’s pulse'],
     whatIs: {
       title: 'When your heartbeat is out of rhythm.',
       text: [
@@ -166,7 +166,7 @@ export const conditionDefs: Def[] = [
         title: 'Rhythm care with device support.',
         text: ['At Santa Ana, we test your rhythm on site with an EKG and monitors. If you need a pacemaker, our Pacer Clinic is in the same office.', 'That makes it easier to stay with one team from diagnosis to follow-up.'],
         extra: { q: 'Do you check pacemakers and defibrillators here?', a: 'Yes. Our Pacer Clinic meets at the Santa Ana office every 4 weeks.' },
-        alts: ['Cardiologist showing an ECG printout to a young woman', 'Doctor checking a woman's pulse during a heart rhythm visit', 'Woman holding her chest while a doctor checks her wrist'],
+        alts: ['Cardiologist showing an ECG printout to a young woman', 'Doctor checking a woman’s pulse during a heart rhythm visit', 'Woman holding her chest while a doctor checks her wrist'],
       },
       'newport-von-karman': {
         meta: 'Arrhythmia care at our Von Karman Ave. office in Newport Beach, CA 92660, with on-site EKG and heart monitors.',
@@ -174,7 +174,7 @@ export const conditionDefs: Def[] = [
         title: 'Find out why your heart skips.',
         text: ['A fluttering or skipping heart is easy to worry about. Our Von Karman team checks your rhythm with simple, non-invasive tests.', 'Many results are reassuring. When treatment is needed, we explain every option.'],
         extra: { q: 'What is the first test?', a: 'Usually an EKG, which records your heart’s electrical activity. If your symptoms come and go, we may add a Holter or event monitor.' },
-        alts: ['Doctor's notes on an ECG strip beside a heart model', 'Doctor holding an ECG printout in front of a patient with chest electrodes', 'Hand holding a long ECG paper strip beside a patient with electrodes'],
+        alts: ['Doctor’s notes on an ECG strip beside a heart model', 'Doctor holding an ECG printout in front of a patient with chest electrodes', 'Hand holding a long ECG paper strip beside a patient with electrodes'],
       },
       'newport-superior': {
         meta: 'Arrhythmia care at our Superior Ave. office in Newport Beach, CA 92663, with on-site heart rhythm testing.',
@@ -182,7 +182,7 @@ export const conditionDefs: Def[] = [
         title: 'Steady answers for an unsteady heartbeat.',
         text: ['Arrhythmias have many causes, from high blood pressure to diabetes. Our Superior Ave. team looks at the whole picture.', 'We treat the cause where we can, and the rhythm itself where we need to.'],
         extra: { q: 'Can lifestyle changes help?', a: 'Often yes. Managing high blood pressure and diabetes, and losing weight if you are overweight, can help your rhythm.' },
-        alts: ['Two women looking at an ECG printout at a table', 'Woman with a hand on her chest while the doctor takes her pulse', 'Doctor with a stethoscope checking a young woman's pulse'],
+        alts: ['Two women looking at an ECG printout at a table', 'Woman with a hand on her chest while the doctor takes her pulse', 'Doctor with a stethoscope checking a young woman’s pulse'],
       },
     },
   },
@@ -374,7 +374,7 @@ export const conditionDefs: Def[] = [
     metaDesc: 'Board certified cardiologists find the cause of heart failure and build a personal plan with medicine, lifestyle care and devices. Santa Ana and Newport Beach.',
     eyebrow: 'Heart Condition',
     lede: 'Heart failure means your heart has trouble pumping well enough. We find the cause and build a plan to help you feel better.',
-    alts: ['Nurse listening to an older woman's heart with a stethoscope at home', 'Nurse caring for a senior man resting in bed', 'Nurse taking notes while a patient holds her chest'],
+    alts: ['Nurse listening to an older woman’s heart with a stethoscope at home', 'Nurse caring for a senior man resting in bed', 'Nurse taking notes while a patient holds her chest'],
     whatIs: {
       title: 'What is congestive heart failure?',
       text: [
@@ -436,7 +436,7 @@ export const conditionDefs: Def[] = [
         title: 'Heart failure care, with device support.',
         text: ['Santa Ana has the testing and the Pacer Clinic in one place. If your treatment includes a pacemaker or defibrillator, it can be checked here.', 'We stay with you over time, and adjust your plan as you change.'],
         extra: { q: 'Can my device be checked at the Santa Ana office?', a: 'Yes. Our Pacer Clinic meets at the Santa Ana office every 4 weeks, with device representatives working with our doctors.' },
-        alts: ['Nurse listening to an older woman's heart with a stethoscope at home', 'Nurse checking a senior man's heart on a sofa', 'Older woman holding her chest while sitting on a sofa'],
+        alts: ['Nurse listening to an older woman’s heart with a stethoscope at home', 'Nurse checking a senior man’s heart on a sofa', 'Older woman holding her chest while sitting on a sofa'],
       },
       'newport-von-karman': {
         meta: 'Congestive heart failure care at our Von Karman Ave. office in Newport Beach, CA 92660, with on-site heart testing.',
@@ -452,7 +452,7 @@ export const conditionDefs: Def[] = [
         title: 'A steady plan for a tired heart.',
         text: ['Managing heart failure is a team effort. Our Superior Ave. team works with you on medicine, diet, activity and checkups.', 'We keep things simple and explain each change.'],
         extra: { q: 'Which medicines are used for heart failure?', a: 'Commonly ACE inhibitors, diuretics to manage fluid, and digoxin to strengthen contractions. Your cardiologist chooses what fits you.' },
-        alts: ['Nurse sitting with an older woman beside a blood pressure monitor', 'Nurse listening to a senior patient's chest with a stethoscope', 'Nurse taking notes while a patient holds her chest'],
+        alts: ['Nurse sitting with an older woman beside a blood pressure monitor', 'Nurse listening to a senior patient’s chest with a stethoscope', 'Nurse taking notes while a patient holds her chest'],
       },
     },
   },
