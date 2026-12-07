@@ -10,9 +10,9 @@ import { providers } from '../../data/providers';
   <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
     <SectionHead eyebrow="Our Providers" title="Meet your heart care team." intro="Six physicians with equal standing and one shared promise: exceptional care." />
 
-    <ul class="mt-16 flex flex-wrap justify-center gap-x-6 gap-y-14 md:mt-20">
+    <ul class="mx-auto mt-16 flex max-w-6xl flex-wrap justify-center gap-x-8 gap-y-14 md:mt-20">
       {providers.map((p, i) => (
-        <li class="group w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.15rem)]" data-reveal style={`--d:${(i % 4) * 120}`}>
+        <li class="group w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1.4rem)]" data-reveal style={`--d:${(i % 3) * 120}`}>
           <a href={`/providers/${p.slug}`} class="block" aria-label={`View profile of Dr. ${p.first} ${p.last}`}>
             <div class="relative aspect-square overflow-hidden rounded-xl bg-wine-900">
               {p.photo
