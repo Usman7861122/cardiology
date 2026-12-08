@@ -3,6 +3,8 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 interface Card { id: string; title: string; image: string; href: string; items: string[] }
 
+const slugOf = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 function FlipCard({ c, i }: { c: Card; i: number }) {
   const [flipped, setFlipped] = useState(false);
   const reduce = useReducedMotion();
@@ -52,7 +54,16 @@ function FlipCard({ c, i }: { c: Card; i: number }) {
             <span className="mt-3 block h-px w-10 bg-white/60" />
             <ul className="mt-4 space-y-1.5 text-[0.82rem] leading-snug text-white/90 md:text-sm">
               {c.items.map((it) => (
-                <li key={it} className="flex items-start gap-2"><span className="mt-2 h-px w-3 shrink-0 bg-white/70" />{it}</li>
+                <li key={it}>
+                  <a
+                    href={`/services/${slugOf(it)}`}
+                    tabIndex={flipped ? 0 : -1}
+                    className="group/it -mx-2 flex items-start gap-2 rounded-lg px-2 py-0.5 transition duration-300 hover:bg-white/10 hover:text-white focus-visible:bg-white/10 focus-visible:outline-none"
+                  >
+                    <span className="mt-2 h-px w-3 shrink-0 bg-white/70 transition-all duration-300 group-hover/it:w-5 group-hover/it:bg-white" />
+                    <span className="transition-transform duration-300 group-hover/it:translate-x-0.5">{it}</span>
+                  </a>
+                </li>
               ))}
             </ul>
           </div>
