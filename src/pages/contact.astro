@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/sections/PageHero.astro';
 import Watermark from '../components/sections/Watermark.astro';
 import { locations } from '../data/site';
 import { BILLING_PHONE } from '../data/patientInfo';
@@ -13,26 +12,33 @@ const field = 'mt-2 w-full rounded-2xl border border-wine-900/20 bg-white/80 px-
 ---
 <BaseLayout overlayHeader title={title} description={description}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
-  <PageHero eyebrow="Contact us" title="We are here" accent="to help." city="Orange County" lede="Call any of our three offices, or send us a message and we will get back to you." image="/images/info/contact.jpg" imageAlt="Cardiologist showing an ECG printout to a young woman" crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
-
-  <section class="bg-lux-cream grain relative overflow-hidden py-24 md:py-28">
+  <!-- Top of the page: the three offices come first. -->
+  <section class="relative isolate overflow-hidden bg-wine-950 pb-16 pt-[calc(92px+3rem)] md:pb-20">
+    <img src="/images/info/contact.jpg" alt="Cardiologist showing an ECG printout to a young woman" width="2000" height="1333" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover" />
+    <div aria-hidden="true" class="absolute inset-0 -z-10 bg-wine-950/90"></div>
     <div class="relative mx-auto max-w-[1480px] px-5 md:px-10">
-      <div class="mx-auto max-w-3xl text-center" data-reveal>
-        <p class="eyebrow">Our offices</p>
-        <h2 class="mt-5 text-4xl text-wine-900 md:text-5xl">Three convenient locations.</h2>
-        <span class="rule mx-auto mt-7"></span>
+      <nav aria-label="Breadcrumb" class="text-xs font-bold uppercase tracking-[0.18em] text-white/75">
+        <ol class="flex flex-wrap items-center gap-2">
+          <li class="flex items-center gap-2"><a href="/" class="transition hover:text-white">Home</a><span aria-hidden="true">/</span></li>
+          <li><span class="text-white" aria-current="page">Contact</span></li>
+        </ol>
+      </nav>
+      <div class="mt-8 max-w-3xl" data-reveal>
+        <p class="eyebrow eyebrow-light">Contact us · Three offices</p>
+        <h1 class="mt-4 text-4xl text-white md:text-5xl">We are here <span class="italic text-crimson-bright">to help.</span></h1>
+        <p class="mt-4 text-lg text-white/85">Call any of our three offices, or send us a message below and we will get back to you.</p>
       </div>
-      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+      <ul class="mt-10 grid gap-6 md:grid-cols-3">
         {locations.map((l, i) => (
-          <li data-reveal style={`transition-delay:${i * 90}ms`} class="lift flex flex-col rounded-3xl border border-wine-900/15 bg-white/70 p-8 backdrop-blur-sm">
-            <span class="text-xs font-bold tracking-[0.3em] text-crimson">0{i + 1}</span>
-            <h3 class="mt-3 font-serif text-2xl text-wine-900">{l.label}</h3>
-            {l.short !== l.label && <p class="text-sm font-bold uppercase tracking-[0.16em] text-muted">{l.short}</p>}
-            <address class="mt-5 not-italic leading-relaxed text-wine-900">{l.address1}<br />{l.address2}</address>
-            <a href={`tel:${l.phoneHref}`} class="mt-3 w-fit font-bold text-wine-900 transition hover:text-crimson">{l.phone}</a>
+          <li data-reveal style={`transition-delay:${i * 90}ms`} class="lift-dark flex flex-col rounded-3xl border border-white/20 bg-white/10 p-8 backdrop-blur-md">
+            <span class="text-xs font-bold tracking-[0.3em] text-crimson-bright">0{i + 1}</span>
+            <h2 class="mt-3 font-serif text-2xl text-white">{l.label}</h2>
+            {l.short !== l.label && <p class="text-sm font-bold uppercase tracking-[0.16em] text-white/70">{l.short}</p>}
+            <address class="mt-5 not-italic leading-relaxed text-white/90">{l.address1}<br />{l.address2}</address>
+            <a href={`tel:${l.phoneHref}`} class="mt-3 w-fit font-bold text-white transition hover:text-crimson-bright">{l.phone}</a>
             <div class="mt-auto flex flex-wrap gap-3 pt-7">
-              <a href={maps(l)} target="_blank" rel="noopener noreferrer" class="btn btn-dark btn-sm">Directions <span class="arrow" aria-hidden="true">→</span></a>
-              <a href={`tel:${l.phoneHref}`} class="btn btn-dark btn-sm">Call</a>
+              <a href={maps(l)} target="_blank" rel="noopener noreferrer" class="btn btn-light btn-sm">Directions <span class="arrow" aria-hidden="true">→</span></a>
+              <a href={`tel:${l.phoneHref}`} class="btn btn-light btn-sm">Call</a>
             </div>
           </li>
         ))}
