@@ -6,7 +6,7 @@ const px = (hash: string) => `${PX}${hash}-xlarge.jpg`;
 export const headshots = {
   grewal: px('c14df9977cdda50e2b4504c51e99c751'),
   eslamiFarsani: px('32e2a80ae69bac031cdfa54d9e391aea'),
-  yalvac: px('da4dc3d4e4bf8f0941e8bbb7c41b7c7d'),
+  yalvac: px('3304c3a86539d6e2be586fb0a5440de7'),
   burris: px('bcf9a10abb6db9d9ce624ae9fa4dee3d'),
   sharma: px('c2d0ef279781035fa6674685e9fdbd1c'),
 };
