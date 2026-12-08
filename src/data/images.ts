@@ -13,7 +13,7 @@ export const headshots = {
 
 export const photos = {
   // location shots
-  exteriorSign: px('e78056c026a97dc5cdfec4fc4c1f5ec4'),
+  exteriorSign: '/images/exterior-sign.jpg',
   exteriorWide: px('ba6bf34391f6e132abec5aca7a1d2b37'),
   waiting: px('288bf76a09ff92fc289d8294da5aa0ec'),
   hallway: px('f01d1864bf37f916aa948bb640483689'),
