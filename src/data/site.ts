@@ -50,6 +50,7 @@ export const menu: MenuItem[] = [
   { label: 'Patient Information', short: 'Patient Info', children: [
     { label: 'Patient Forms', href: '/contents/patient-information/patient-forms' },
     { label: 'Insurance Information', href: '/contents/patient-information/insurance-information' },
+    { label: 'Patient Portal', href: 'https://health.eclinicalworks.com/CSOC', external: true },
     { label: 'Make a Payment', href: 'https://pay.balancecollect.com/m/csorangecounty', external: true },
   ] },
   { label: 'Blog', href: '/blog' },
