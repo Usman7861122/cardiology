@@ -4,7 +4,7 @@ import { photos } from './images';
 export const serviceCards = [
   { id: 'procedures', title: 'Procedures', image: photos.procedure, href: '/services#procedures', items: ['TAVR', 'Cardiac Catheterization', 'Pacemakers', 'Peripheral Artery Intervention'] },
   { id: 'diagnostics', title: 'Diagnostic Testing', image: photos.echo, href: '/services#diagnostics', items: ['Echocardiogram', 'Stress Testing', 'Labs and Tests', 'Arterial / Venous Ultrasound'] },
-  { id: 'conditions', title: 'Conditions', image: photos.consult, href: '/services#conditions', items: ['Atrial Fibrillation', 'Arrhythmia', 'Heart Attack', 'Coronary Artery Disease', 'Congestive Heart Failure', 'Heart Murmur'] },
+  { id: 'conditions', title: 'Conditions', image: photos.doctorDesk, href: '/services#conditions', items: ['Atrial Fibrillation', 'Arrhythmia', 'Heart Attack', 'Coronary Artery Disease', 'Congestive Heart Failure', 'Heart Murmur'] },
   { id: 'symptoms', title: 'Symptoms', image: photos.listening, href: '/services#symptoms', items: ['Chest Pain', 'Shortness of Breath', 'High Blood Pressure', 'Heart Palpitations', 'Leg Pain', 'Syncope'] },
   { id: 'vascular', title: 'Vascular Care', image: photos.doctorTablet, href: '/services#vascular', items: ['Varicose Veins', 'Venous Ablations', 'Peripheral Artery Intervention', 'Arterial / Venous Ultrasound'] },
   { id: 'rhythm', title: 'Rhythm & Devices', image: photos.doctorPatient, href: '/services#rhythm', items: ['Pacer Clinic', 'Pacemakers', 'Remote Patient Monitoring', 'Arrhythmia Monitoring'] },
@@ -24,7 +24,7 @@ export const galleryItems = [
   { src: photos.exam, alt: 'Private examination room' },
   { src: photos.doctorPatient, alt: 'Physician speaking with a patient', large: true },
   { src: photos.frontDesk, alt: 'Front desk with heart artwork' },
-  { src: photos.doctorDesk, alt: 'Physician at his desk' },
+  { src: photos.consult, alt: 'Physician speaking with a patient by a window' },
   { src: photos.staff, alt: 'Team member at work' },
   { src: photos.echo, alt: 'Echocardiogram in progress' },
 ];
