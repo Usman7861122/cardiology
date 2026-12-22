@@ -2,12 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Watermark from '../../components/sections/Watermark.astro';
 import AppointmentButton from '../../components/sections/AppointmentButton.astro';
-import { providers } from '../../data/providers';
+import { providers, advancedPractice } from '../../data/providers';
 import { profiles } from '../../data/providerProfiles';
 import { locations } from '../../data/site';
 
 const phone = locations[0];
-const filters = ['All', 'Interventional', 'Electrophysiology', 'Structural heart', 'Internal medicine'];
+const filters = ['All', 'Interventional', 'Electrophysiology', 'Structural heart', 'Non-invasive & imaging'];
 const title = 'Our Cardiologists in Santa Ana & Newport Beach, CA | Cardiology Specialists of Orange County';
 const description = `Meet the ${providers.length} board certified cardiologists of Cardiology Specialists of Orange County. Offices in Santa Ana and Newport Beach. Book online or call ${phone.phone}.`;
 const ld = {
@@ -31,7 +31,7 @@ const ld = {
       </nav>
       <p class="eyebrow eyebrow-light mt-8">Our Providers</p>
       <h1 class="mt-5 max-w-4xl text-5xl text-white md:text-6xl lg:text-7xl">Meet our <em class="font-medium italic text-crimson-bright">heart care team.</em></h1>
-      <p class="mt-7 max-w-2xl text-lg text-white/85">Six physicians, one standard of care. Every doctor on our team sees patients at our Santa Ana and Newport Beach offices.</p>
+      <p class="mt-7 max-w-2xl text-lg text-white/85">Seven physicians, one standard of care. Every doctor on our team sees patients at our Santa Ana and Newport Beach offices.</p>
       <div class="mt-9 flex flex-wrap items-center gap-5">
         <AppointmentButton />
         <a href={`tel:${phone.phoneHref}`} class="btn btn-light">Call {phone.phone}</a>
@@ -84,6 +84,25 @@ const ld = {
         })}
       </ul>
       <p id="empty" class="mt-10 hidden text-center text-lg text-muted">No providers in this group. Choose “All” to see everyone.</p>
+
+      <div class="mt-20" data-reveal id="pa-section">
+        <p class="eyebrow">Advanced practice providers</p>
+        <h2 class="mt-5 text-3xl text-wine-900 md:text-4xl">Physician assistants on our team.</h2>
+        <span class="rule mt-6"></span>
+        <ul class="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+          {advancedPractice.map((a) => (
+            <li class="lift flex items-center gap-5 rounded-3xl border border-wine-900/15 bg-white/70 p-6 backdrop-blur-sm">
+              {a.photo
+                ? <img src={a.photo} alt={`${a.first} ${a.last}, ${a.credentials}`} width="160" height="160" loading="lazy" class="h-20 w-20 rounded-full object-cover object-top" />
+                : <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-lux-wine font-serif text-2xl text-rose-soft">{a.first[0]}{a.last[0]}</div>}
+              <div>
+                <h3 class="font-serif text-2xl text-wine-900">{a.first} {a.last}, {a.credentials}</h3>
+                <p class="mt-1 text-muted">{a.title}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   </section>
 

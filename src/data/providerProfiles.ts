@@ -18,9 +18,9 @@ export interface Profile {
 
 export const profiles: Record<string, Profile> = {
   'bahram-eslami': {
-    tags: ['Internal medicine', 'General cardiology'],
+    tags: ['Non-invasive & imaging', 'General cardiology'],
     intro: [
-      'Dr. Bahram Eslami is a cardiologist and internal medicine physician, and a full partner at Cardiology Specialists of Orange County. He also serves as Director of Cardiovascular Services at Hoag Hospital Irvine.',
+      'Dr. Bahram Eslami is a cardiologist who specializes in non-invasive cardiology and imaging, and a full partner at Cardiology Specialists of Orange County. He also serves as Director of Cardiovascular Services at Hoag Hospital Irvine.',
       'He trained in Iran and in the United States, and has led cardiology departments and cardiac catheterization labs at several hospitals and medical schools over his career.',
     ],
     quote: 'He describes his care as based on evidence and sound science, delivered with compassion.',
@@ -77,6 +77,26 @@ export const profiles: Record<string, Profile> = {
     services: [['Cardiac Catheterization', 'cardiac-catheterization'], ['Peripheral Artery Intervention', 'peripheral-artery-intervention'], ['Echocardiogram', 'echocardiogram'], ['Arterial / Venous Ultrasound', 'arterial-venous-ultrasound'], ['Stress Testing', 'stress-testing']],
   },
 
+  'ali-ashtiani': {
+    tags: ['Interventional', 'Structural heart'],
+    intro: [
+      'Dr. Ali Ashtiani is a fellowship-trained interventional cardiologist who is board-eligible. He is currently accepting new patients.',
+      'He completed all of his training at the University of California, Irvine Medical Center, from medical school through an advanced interventional fellowship. He says he treats each patient with patience and compassion, as he would his own family.',
+    ],
+    accepting: true,
+    focus: ['Coronary intervention, including angioplasty and stent placement', 'Pacemaker implantation', 'Valve and structural heart disease'],
+    education: [
+      { label: 'Medical school', text: 'University of California, Irvine' },
+      { label: 'Internship and residency', text: 'Internal medicine, UC Irvine Medical Center' },
+      { label: 'Cardiology fellowship', text: 'UC Irvine Medical Center' },
+      { label: 'Interventional fellowship', text: 'Advanced fellowship in interventional cardiology, UC Irvine Medical Center' },
+    ],
+    certifications: ['Board-eligible interventional cardiologist'],
+    memberships: [],
+    hospitals: ['Hoag Hospital Heart and Vascular Institute, Newport Beach', 'Hoag Hospital Irvine and Hoag Orthopedic Institute', 'St. Joseph Hospital, Orange', 'Orange County Global Medical Center, Santa Ana'],
+    services: [['Pacemakers', 'pacemakers'], ['Cardiac Catheterization', 'cardiac-catheterization'], ['Coronary Artery Disease', 'coronary-artery-disease'], ['Heart Murmur', 'heart-murmur'], ['TAVR', 'tavr']],
+  },
+
   'avinash-sharma': {
     tags: ['Interventional', 'Structural heart'],
     intro: [
@@ -121,9 +141,9 @@ export const profiles: Record<string, Profile> = {
   },
 
   'dennis-grewal': {
-    tags: ['Internal medicine'],
-    intro: ['Dr. Dennis Grewal, DO, practices cardiology and internal medicine at Cardiology Specialists of Orange County.'],
-    focus: ['Cardiology', 'Internal medicine'],
+    tags: ['Non-invasive & imaging'],
+    intro: ['Dr. Dennis Grewal, DO, is a non-invasive cardiology and imaging specialist at Cardiology Specialists of Orange County.'],
+    focus: ['Non-invasive cardiology', 'Cardiac imaging'],
     education: [],
     certifications: [],
     memberships: [],
