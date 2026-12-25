@@ -1,0 +1,57 @@
+name: Deploy to Lightsail
+
+# Builds the site and copies it to the Lightsail server (cardio-web-01).
+# Runs on every push to main, and can be run by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-lightsail
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SERVER_HOST: 54.210.63.156
+  SERVER_USER: ubuntu
+  SERVER_PATH: /var/www/cardiologyspecialistsoc/
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Build the site
+        run: npx astro build
+
+      - name: Check the build is not empty
+        run: test -s dist/index.html
+
+      - name: Set up SSH
+        env:
+          SSH_KEY: ${{ secrets.LIGHTSAIL_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -T 20 -H "$SERVER_HOST" >> ~/.ssh/known_hosts
+
+      - name: Copy the site to the server
+        run: |
+          rsync -az --delete \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            dist/ "${SERVER_USER}@${SERVER_HOST}:${SERVER_PATH}"
