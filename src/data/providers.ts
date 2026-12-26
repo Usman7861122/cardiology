@@ -14,7 +14,7 @@ export const providers: Provider[] = [
   { slug: 'bahram-eslami', first: 'Bahram', last: 'Eslami', credentials: 'MD, FACP, FACC', title: 'Non-Invasive Cardiology & Imaging Specialist', photo: '/images/bahram-eslami.jpg' }, // TODO: only 200 px wide, swap in a larger photo
   { slug: 'mahmoud-eslami-farsani', first: 'Mahmoud', last: 'Eslami-Farsani', credentials: 'MD, FACC, FSCAI', title: 'Cardiologist & Interventional Cardiologist', photo: headshots.eslamiFarsani },
   { slug: 'ethan-yalvac', first: 'Ethan', last: 'Yalvac', credentials: 'MD, FACC, FSCAI, RPVI, CBNC', title: 'Cardiologist & Interventional Cardiologist', photo: headshots.yalvac },
-  { slug: 'ali-ashtiani', first: 'Ali', last: 'Ashtiani', credentials: 'MD', title: 'Cardiologist & Interventional Cardiologist', photo: null },
+  { slug: 'ali-ashtiani', first: 'Ali', last: 'Ashtiani', credentials: 'MD', title: 'Cardiologist & Interventional Cardiologist', photo: '/images/ali-ashtiani.jpg' },
   { slug: 'avinash-sharma', first: 'Avinash', last: 'Sharma', credentials: 'MD, MPH', title: 'Cardiologist & Interventional Cardiologist', photo: headshots.sharma },
   { slug: 'ryan-burris', first: 'Ryan', last: 'Burris', credentials: 'MD', title: 'Cardiac Electrophysiologist & Cardiologist', photo: headshots.burris },
   { slug: 'dennis-grewal', first: 'Dennis', last: 'Grewal', credentials: 'DO', title: 'Non-Invasive Cardiology & Imaging Specialist', photo: headshots.grewal },
